@@ -1,7 +1,14 @@
-from pathlib import Path
+﻿from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
+REPOS={'proj1':'Tienda_Tecnologia_Monolitica','proj2':'Tienda_Tecnologia_Microservicios','proj3':'Api-Rest-Laravel-Docker','proj4':'Sistema-Generacion-Tokens-Acceso','proj5':'Proyectos-JS'}
+
 def pic(name,lang,alt):
+    if name in REPOS:
+        return f'<a href="https://github.com/Andres3105/{REPOS[name]}">\n'+_pic(name,lang,alt)+'\n</a>'
+    return _pic(name,lang,alt)
+
+def _pic(name,lang,alt):
     return f'''<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-{lang}-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/{name}-{lang}-light.svg">
@@ -66,34 +73,23 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 ## 05 · Proyectos destacados
 
-Una selección de mis repositorios públicos en GitHub.
+Una selección de mis repositorios públicos en GitHub. Cada tarjeta enlaza a su repositorio.
 
 ### Una tienda, dos arquitecturas
 
 El mismo CRUD de productos construido dos veces: primero como app Flask con sus propias vistas y luego como frontend React separado de una API REST.
 
-**[Tienda tecnológica con Flask y Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolito* · Mar 2026
-Una sola app Flask con plantillas Jinja2: CRUD, carga de imágenes, control dinámico de stock e interfaz responsive con Bootstrap 5.
-`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
+{proj1}
 
-**[Tienda tecnológica con React y Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Frontend y API separados* · Mar 2026
-Frontend React y API REST en Flask comunicados por HTTP, con carga de imágenes y arquitectura por capas (modelos, controladores, rutas).
-`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
+{proj2}
 
 ### Otros proyectos
 
-**[API REST con Laravel y Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Abr 2026
-API REST (v1) para el CRUD de productos con Laravel y MySQL, orquestada con Docker Compose junto a phpMyAdmin, con red interna aislada y datos persistentes.
-`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+{proj3}
 
-**[Sistema de acceso con tokens](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
-Inicio de sesión con tokens, recuperación de contraseña y gestión de usuarios, con Web Components (Lit) y Vite.
-`Lit` · `Web Components` · `JavaScript` · `Vite`
+{proj4}
 
-**[Catálogo de mini proyectos en JavaScript](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
-14 aplicaciones pequeñas en HTML, CSS y JavaScript puro: calculadora, relojes analógico y digital, cronómetro, menús, cuenta regresiva de Navidad y más.
-`HTML` · `CSS` · `JavaScript`
-
+{proj5}
 [Ver todos mis repositorios en GitHub](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
 ## 06 · Actividad en GitHub
@@ -198,34 +194,23 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 ## 05 · Featured projects
 
-A selection of my public GitHub repositories.
+A selection of my public GitHub repositories. Each card links to its repository.
 
 ### One store, two architectures
 
 The same product CRUD built twice: first as a Flask app with its own views, then as a React frontend separated from a REST API.
 
-**[Tech store with Flask and Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolith* · Mar 2026
-A single Flask app with Jinja2 templates: CRUD, image upload, dynamic stock control and a responsive Bootstrap 5 interface.
-`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
+{proj1}
 
-**[Tech store with React and Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Separated frontend and API* · Mar 2026
-React frontend and Flask REST API communicating over HTTP, with image upload and a layered architecture (models, controllers, routes).
-`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
+{proj2}
 
 ### Other projects
 
-**[REST API with Laravel and Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Apr 2026
-Product CRUD REST API (v1) built with Laravel and MySQL, orchestrated with Docker Compose alongside phpMyAdmin, with an isolated internal network and persistent data.
-`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+{proj3}
 
-**[Token-based access system](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
-Token login, password recovery and user management, built with Web Components (Lit) and Vite.
-`Lit` · `Web Components` · `JavaScript` · `Vite`
+{proj4}
 
-**[JavaScript mini projects catalog](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
-14 small apps in plain HTML, CSS and JavaScript: calculator, analog and digital clocks, stopwatch, menus, a Christmas countdown and more.
-`HTML` · `CSS` · `JavaScript`
-
+{proj5}
 [See all my repositories on GitHub](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
 
 ## 06 · GitHub activity
@@ -274,8 +259,8 @@ Available for new developer opportunities. Get in touch or take a look at my cod
 '''
 for lang,body in [('es',ES),('en',EN)]:
     es=lang=='es'
-    names=['terminal','stack','pipeline','overview','languages','contributions','snake','isometric']
-    alts=['Terminal de perfil','Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Estadísticas de GitHub','Lenguajes de repositorios','Calendario de contribuciones','Recorrido animado','Mapa en relieve'] if es else ['Profile terminal','Technology groups','Conceptual invoicing flow','GitHub statistics','Repository languages','Contribution calendar','Animated contribution trail','Contribution relief']
+    names=['terminal','stack','pipeline','proj1','proj2','proj3','proj4','proj5','overview','languages','contributions','snake','isometric']
+    alts=['Terminal de perfil','Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Tienda tecnológica con Flask y Jinja2 (monolito)','Tienda tecnológica con React y Flask','API REST con Laravel y Docker','Sistema de acceso con tokens','Catálogo de mini proyectos en JavaScript','Estadísticas de GitHub','Lenguajes de repositorios','Calendario de contribuciones','Recorrido animado','Mapa en relieve'] if es else ['Profile terminal','Technology groups','Conceptual invoicing flow','Tech store with Flask and Jinja2 (monolith)','Tech store with React and Flask','REST API with Laravel and Docker','Token-based access system','JavaScript mini projects catalog','GitHub statistics','Repository languages','Contribution calendar','Animated contribution trail','Contribution relief']
     cards={name:pic(name,lang,alt) for name,alt in zip(names,alts)}
     header=pic('header',lang,'Andrés Bohórquez · Backend Developer')
     nav='**Español** · [English](README.en.md)' if es else '[Español](README.md) · **English**'

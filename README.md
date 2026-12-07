@@ -84,34 +84,53 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 ## 05 · Proyectos destacados
 
-Una selección de mis repositorios públicos en GitHub.
+Una selección de mis repositorios públicos en GitHub. Cada tarjeta enlaza a su repositorio.
 
 ### Una tienda, dos arquitecturas
 
 El mismo CRUD de productos construido dos veces: primero como app Flask con sus propias vistas y luego como frontend React separado de una API REST.
 
-**[Tienda tecnológica con Flask y Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolito* · Mar 2026
-Una sola app Flask con plantillas Jinja2: CRUD, carga de imágenes, control dinámico de stock e interfaz responsive con Bootstrap 5.
-`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
+<a href="https://github.com/Andres3105/Tienda_Tecnologia_Monolitica">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj1-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/proj1-es-light.svg">
+  <img width="100%" src="assets/proj1-es-dark.svg" alt="Tienda tecnológica con Flask y Jinja2 (monolito)">
+</picture>
+</a>
 
-**[Tienda tecnológica con React y Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Frontend y API separados* · Mar 2026
-Frontend React y API REST en Flask comunicados por HTTP, con carga de imágenes y arquitectura por capas (modelos, controladores, rutas).
-`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
+<a href="https://github.com/Andres3105/Tienda_Tecnologia_Microservicios">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj2-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/proj2-es-light.svg">
+  <img width="100%" src="assets/proj2-es-dark.svg" alt="Tienda tecnológica con React y Flask">
+</picture>
+</a>
 
 ### Otros proyectos
 
-**[API REST con Laravel y Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Abr 2026
-API REST (v1) para el CRUD de productos con Laravel y MySQL, orquestada con Docker Compose junto a phpMyAdmin, con red interna aislada y datos persistentes.
-`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+<a href="https://github.com/Andres3105/Api-Rest-Laravel-Docker">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj3-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/proj3-es-light.svg">
+  <img width="100%" src="assets/proj3-es-dark.svg" alt="API REST con Laravel y Docker">
+</picture>
+</a>
 
-**[Sistema de acceso con tokens](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
-Inicio de sesión con tokens, recuperación de contraseña y gestión de usuarios, con Web Components (Lit) y Vite.
-`Lit` · `Web Components` · `JavaScript` · `Vite`
+<a href="https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj4-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/proj4-es-light.svg">
+  <img width="100%" src="assets/proj4-es-dark.svg" alt="Sistema de acceso con tokens">
+</picture>
+</a>
 
-**[Catálogo de mini proyectos en JavaScript](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
-14 aplicaciones pequeñas en HTML, CSS y JavaScript puro: calculadora, relojes analógico y digital, cronómetro, menús, cuenta regresiva de Navidad y más.
-`HTML` · `CSS` · `JavaScript`
-
+<a href="https://github.com/Andres3105/Proyectos-JS">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj5-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/proj5-es-light.svg">
+  <img width="100%" src="assets/proj5-es-dark.svg" alt="Catálogo de mini proyectos en JavaScript">
+</picture>
+</a>
 [Ver todos mis repositorios en GitHub](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
 ## 06 · Actividad en GitHub

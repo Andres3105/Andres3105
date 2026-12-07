@@ -149,6 +149,100 @@ def pipeline(t,es):
     b+=txt(410,370,'validación · estados · excepciones · reintentos' if es else 'validation · status tracking · exceptions · retries',t['muted'],13,500,'middle',True)
     return b
 
+# ---------------------------------------------------------------- project cards
+import textwrap
+CARD_H=222
+PROJECTS=[
+ dict(key='proj1',repo='Tienda_Tecnologia_Monolitica',color='blue',visual='monolith',
+      title=('Tienda tecnológica con Flask y Jinja2','Tech store with Flask and Jinja2'),
+      badge=('Monolito','Monolith'),date=('Mar 2026','Mar 2026'),
+      desc=('Una sola app Flask con plantillas Jinja2: CRUD, carga de imágenes, control dinámico de stock e interfaz responsive con Bootstrap 5.',
+            'A single Flask app with Jinja2 templates: CRUD, image upload, dynamic stock control and a responsive Bootstrap 5 interface.'),
+      chips=['Flask','Jinja2','Bootstrap 5','SQLite']),
+ dict(key='proj2',repo='Tienda_Tecnologia_Microservicios',color='purple',visual='split',
+      title=('Tienda tecnológica con React y Flask','Tech store with React and Flask'),
+      badge=('Frontend y API separados','Separated frontend and API'),date=('Mar 2026','Mar 2026'),
+      desc=('Frontend React y API REST en Flask comunicados por HTTP, con carga de imágenes y arquitectura por capas (modelos, controladores, rutas).',
+            'React frontend and Flask REST API communicating over HTTP, with image upload and a layered architecture (models, controllers, routes).'),
+      chips=['React','Flask','SQLAlchemy','SQLite','REST','Bootstrap']),
+ dict(key='proj3',repo='Api-Rest-Laravel-Docker',color='pink',visual='docker',
+      title=('API REST con Laravel y Docker','REST API with Laravel and Docker'),
+      badge=None,date=('Abr 2026','Apr 2026'),
+      desc=('API REST (v1) para el CRUD de productos con Laravel y MySQL, orquestada con Docker Compose junto a phpMyAdmin, con red interna aislada y datos persistentes.',
+            'Product CRUD REST API (v1) built with Laravel and MySQL, orchestrated with Docker Compose alongside phpMyAdmin, with an isolated internal network and persistent data.'),
+      chips=['Laravel','PHP','MySQL','Docker Compose','Apache']),
+ dict(key='proj4',repo='Sistema-Generacion-Tokens-Acceso',color='green',visual='token',
+      title=('Sistema de acceso con tokens','Token-based access system'),
+      badge=None,date=('Oct 2023','Oct 2023'),
+      desc=('Inicio de sesión con tokens, recuperación de contraseña y gestión de usuarios, con Web Components (Lit) y Vite.',
+            'Token login, password recovery and user management, built with Web Components (Lit) and Vite.'),
+      chips=['Lit','Web Components','JavaScript','Vite']),
+ dict(key='proj5',repo='Proyectos-JS',color='orange',visual='tiles',
+      title=('Catálogo de mini proyectos en JavaScript','JavaScript mini projects catalog'),
+      badge=None,date=('Nov 2023','Nov 2023'),
+      desc=('14 aplicaciones pequeñas en HTML, CSS y JavaScript puro: calculadora, relojes analógico y digital, cronómetro, menús, cuenta regresiva de Navidad y más.',
+            '14 small apps in plain HTML, CSS and JavaScript: calculator, analog and digital clocks, stopwatch, menus, a Christmas countdown and more.'),
+      chips=['HTML','CSS','JavaScript']),
+]
+
+def _node(x,y,w,h,label,t,c,sub=None):
+    b=rect(x,y,w,h,mix(t['panel'],c,.14),c,8,'stroke-opacity=".7"')
+    if sub: return b+txt(x+w/2,y+h/2-1,label,t['fg'],12,700,'middle',True)+txt(x+w/2,y+h/2+13,sub,t['muted'],10,600,'middle',True)
+    return b+txt(x+w/2,y+h/2+4,label,t['fg'],12,700,'middle',True)
+
+def project_visual(kind,t,c,es,ox,oy,w,h):
+    b=rect(ox,oy,w,h,t['panel'],t['line'],12)
+    if kind=='monolith':
+        for i,lab in enumerate(['Jinja2 · templates','Flask · routes','SQLite · data']):
+            b+=_node(ox+24,oy+14+i*40,w-48,32,lab,t,c,None)
+        for i in range(2): b+=path(f'M{ox+w/2} {oy+46+i*40}V{oy+54+i*40}',c,2)
+    elif kind=='split':
+        b+=_node(ox+10,oy+36,66,46,'React',t,c,'UI')+_node(ox+w-76,oy+36,66,46,'Flask',t,t['blue'],'API')
+        req=f'M{ox+76} {oy+50}H{ox+w-76}';res=f'M{ox+w-76} {oy+70}H{ox+76}'
+        b+=path(req,t['line'],2)+path(res,t['line'],2,'stroke-dasharray="4 4"')+packet(req,t['blue'],2,0,3)+packet(res,t['green'],2,1,3)
+        b+=txt(ox+w/2,oy+44,'GET',t['blue'],10,700,'middle',True)+txt(ox+w/2,oy+86,'JSON',t['green'],10,700,'middle',True)
+        b+=txt(ox+w/2,oy+h-26,'models · controllers',t['muted'],10,600,'middle',True)+txt(ox+w/2,oy+h-12,'routes',t['muted'],10,600,'middle',True)
+    elif kind=='docker':
+        b+=rect(ox+10,oy+12,w-20,h-34,'none',t['blue'],10,'stroke-dasharray="5 4" stroke-opacity=".7"')
+        for i,lab in enumerate(['laravel','mysql','phpmyadmin']):
+            y=oy+22+i*30
+            b+=rect(ox+24,y,w-48,22,mix(t['panel'],c,.12),t['line'],6)+rect(ox+24,y,3,22,c,'none',1.5)+txt(ox+36,y+15,lab,t['fg'],11,600,'start',True)+pulse(ox+w-34,y+11,t['green'],3)
+        b+=txt(ox+w-16,oy+h-6,'docker-compose',t['blue'],10,700,'end',True)
+    elif kind=='token':
+        y=oy+h/2-8
+        xs=[ox+30,ox+w/2,ox+w-30]
+        for x,lab in zip(xs,['login','token','acceso' if es else 'access']):
+            b+=circle(x,y,22,mix(t['panel'],c,.16),f'stroke="{c}" stroke-width="1.5"')+txt(x,y+4,lab,t['fg'],10,700,'middle',True)
+        for a,bb in [(xs[0]+22,xs[1]-22),(xs[1]+22,xs[2]-22)]:
+            d=f'M{a} {y}H{bb}';b+=path(d,t['line'],2)+packet(d,c,1.8,0,3)
+        b+=txt(ox+w/2,oy+h-20,'eyJhbGciOi…',t['muted'],10,600,'middle',True)
+    else:
+        n=0
+        for r in range(2):
+            for k in range(7):
+                x=ox+9+k*28;y=oy+22+r*30
+                b+=f'<rect x="{x}" y="{y}" width="24" height="24" rx="6" fill="{mix(t["panel"],c,.18)}" stroke="{c}" stroke-opacity=".5"><animate attributeName="opacity" values=".35;1;.35" dur="3.2s" begin="{n*.22:.2f}s" repeatCount="indefinite"/></rect>'
+                n+=1
+        b+=txt(ox+w/2,oy+h-24,'14 mini apps' if not es else '14 mini apps',t['muted'],11,700,'middle',True)+txt(ox+w/2,oy+h-9,'HTML · CSS · JS',t['muted'],10,600,'middle',True)
+    return b
+
+def project_card(p,t,es):
+    c=t[p['color']];i=0 if es else 1
+    b=rect(1,1,8,CARD_H-2,c,'none',0)
+    b+=txt(30,44,p['title'][i],t['fg'],22,800)
+    x=30
+    if p['badge']:
+        g,wd=chip(x,58,p['badge'][i],t,c);b+=g;x+=wd+12
+    b+=txt(x,75,p['date'][i],t['muted'],12,600,mono=True)
+    for j,line in enumerate(textwrap.wrap(p['desc'][i],74)):
+        b+=txt(30,108+j*19,line,t['muted'],14,500)
+    x=30
+    for s in p['chips']:
+        g,wd=chip(x,162,s,t,c);b+=g;x+=wd+8
+    b+=txt(30,CARD_H-14,'↗ github.com/Andres3105/'+p['repo'],t['blue'],11,600,mono=True)
+    b+=project_visual(p['visual'],t,c,es,590,26,202,CARD_H-52)
+    return b
+
 # ---------------------------------------------------------------- footer
 def footer(t,es):
     h=120
@@ -165,5 +259,7 @@ def generate():
         save('terminal',theme,lang,286,'Terminal — professional profile, illustrative',terminal(t,es),'lines')
         save('stack',theme,lang,346,'Technologies grouped by specialty',stack(t,es),'dots')
         save('pipeline',theme,lang,392,'Conceptual electronic invoicing flow',pipeline(t,es),'grid')
+        for p in PROJECTS:
+            save(p['key'],theme,lang,CARD_H,p['title'][0 if es else 1],project_card(p,t,es),'dots')
         save('footer',theme,lang,120,'Profile footer',footer(t,es),'plain')
 if __name__=='__main__': generate()

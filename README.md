@@ -34,10 +34,14 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
   <img width="100%" src="assets/stack-es-dark.svg" alt="Tecnologías agrupadas">
 </picture>
 
-**Backend:** C#, .NET 8, .NET Framework, Java, APIs REST.  
-**Datos y mensajería:** SQL Server, T-SQL, MySQL, RabbitMQ.  
-**Automatización y DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
-**Testing y frontend:** Selenium, React, JavaScript, HTML, CSS.
+**Lenguajes:** C#, Java, JavaScript, HTML, CSS.
+**Frameworks:** .NET, Angular.
+**Bases de datos:** SQL Server, MySQL.
+**Integración:** APIs REST, RabbitMQ, PowerShell.
+**Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
+**Herramientas:** Git, GitHub, Visual Studio, Excel.
+**Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
+**Metodologías:** Scrum, casos de prueba, trazabilidad.
 
 ## 03 · Facturación electrónica e integración
 
@@ -80,31 +84,35 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 ## 05 · Proyectos destacados
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/microservices-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/microservices-es-light.svg">
-  <img width="100%" src="assets/microservices-es-dark.svg" alt="Microservicios .NET">
-</picture>
+Una selección de mis repositorios públicos en GitHub.
 
-Microservicios desacoplados que se comunican entre sí, contenerizados con Docker y pensados para escalar y mantenerse con facilidad.
+### Una tienda, dos arquitecturas
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pokedex-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/pokedex-es-light.svg">
-  <img width="100%" src="assets/pokedex-es-dark.svg" alt="Pokedex App">
-</picture>
+El mismo CRUD de productos construido dos veces: primero como app Flask con sus propias vistas y luego como frontend React separado de una API REST.
 
-Aplicación que consume APIs y maneja datos dinámicos, con integración frontend-backend y una estructura clara entre lógica y presentación.
+**[Tienda tecnológica con Flask y Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolito* · Mar 2026
+Una sola app Flask con plantillas Jinja2: CRUD, carga de imágenes, control dinámico de stock e interfaz responsive con Bootstrap 5.
+`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/automation-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/automation-es-light.svg">
-  <img width="100%" src="assets/automation-es-dark.svg" alt="Automatización de reportes">
-</picture>
+**[Tienda tecnológica con React y Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Frontend y API separados* · Mar 2026
+Frontend React y API REST en Flask comunicados por HTTP, con carga de imágenes y arquitectura por capas (modelos, controladores, rutas).
+`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
 
-Macros que generan archivos automáticamente: filtran, transforman y estructuran datos para reemplazar procesos manuales.
+### Otros proyectos
 
-[Explorar mis repositorios](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
+**[API REST con Laravel y Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Abr 2026
+API REST (v1) para el CRUD de productos con Laravel y MySQL, orquestada con Docker Compose junto a phpMyAdmin, con red interna aislada y datos persistentes.
+`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+
+**[Sistema de acceso con tokens](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
+Inicio de sesión con tokens, recuperación de contraseña y gestión de usuarios, con Web Components (Lit) y Vite.
+`Lit` · `Web Components` · `JavaScript` · `Vite`
+
+**[Catálogo de mini proyectos en JavaScript](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
+14 aplicaciones pequeñas en HTML, CSS y JavaScript puro: calculadora, relojes analógico y digital, cronómetro, menús, cuenta regresiva de Navidad y más.
+`HTML` · `CSS` · `JavaScript`
+
+[Ver todos mis repositorios en GitHub](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
 ## 06 · Actividad en GitHub
 
@@ -163,6 +171,12 @@ Macros que generan archivos automáticamente: filtran, transforman y estructuran
 | Servicios Microsoft 365 | SENA | 2022 |
 
 </details>
+
+## 08 · Contacto
+
+Disponible para nuevas oportunidades como desarrollador. Escríbeme o revisa mi código.
+
+[Correo](mailto:andresbohorquezc05@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andresbohorquez5) · [GitHub](https://github.com/Andres3105) · [Hoja de vida](https://andres3105.github.io/cv/CV_Andres_Bohorquez_Es.pdf)
 
 ---
 

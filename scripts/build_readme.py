@@ -20,10 +20,14 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
 
 {stack}
 
-**Backend:** C#, .NET 8, .NET Framework, Java, APIs REST.  
-**Datos y mensajería:** SQL Server, T-SQL, MySQL, RabbitMQ.  
-**Automatización y DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
-**Testing y frontend:** Selenium, React, JavaScript, HTML, CSS.
+**Lenguajes:** C#, Java, JavaScript, HTML, CSS.
+**Frameworks:** .NET, Angular.
+**Bases de datos:** SQL Server, MySQL.
+**Integración:** APIs REST, RabbitMQ, PowerShell.
+**Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
+**Herramientas:** Git, GitHub, Visual Studio, Excel.
+**Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
+**Metodologías:** Scrum, casos de prueba, trazabilidad.
 
 ## 03 · Facturación electrónica e integración
 
@@ -62,19 +66,35 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 ## 05 · Proyectos destacados
 
-{microservices}
+Una selección de mis repositorios públicos en GitHub.
 
-Microservicios desacoplados que se comunican entre sí, contenerizados con Docker y pensados para escalar y mantenerse con facilidad.
+### Una tienda, dos arquitecturas
 
-{pokedex}
+El mismo CRUD de productos construido dos veces: primero como app Flask con sus propias vistas y luego como frontend React separado de una API REST.
 
-Aplicación que consume APIs y maneja datos dinámicos, con integración frontend-backend y una estructura clara entre lógica y presentación.
+**[Tienda tecnológica con Flask y Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolito* · Mar 2026
+Una sola app Flask con plantillas Jinja2: CRUD, carga de imágenes, control dinámico de stock e interfaz responsive con Bootstrap 5.
+`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
 
-{automation}
+**[Tienda tecnológica con React y Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Frontend y API separados* · Mar 2026
+Frontend React y API REST en Flask comunicados por HTTP, con carga de imágenes y arquitectura por capas (modelos, controladores, rutas).
+`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
 
-Macros que generan archivos automáticamente: filtran, transforman y estructuran datos para reemplazar procesos manuales.
+### Otros proyectos
 
-[Explorar mis repositorios](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
+**[API REST con Laravel y Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Abr 2026
+API REST (v1) para el CRUD de productos con Laravel y MySQL, orquestada con Docker Compose junto a phpMyAdmin, con red interna aislada y datos persistentes.
+`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+
+**[Sistema de acceso con tokens](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
+Inicio de sesión con tokens, recuperación de contraseña y gestión de usuarios, con Web Components (Lit) y Vite.
+`Lit` · `Web Components` · `JavaScript` · `Vite`
+
+**[Catálogo de mini proyectos en JavaScript](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
+14 aplicaciones pequeñas en HTML, CSS y JavaScript puro: calculadora, relojes analógico y digital, cronómetro, menús, cuenta regresiva de Navidad y más.
+`HTML` · `CSS` · `JavaScript`
+
+[Ver todos mis repositorios en GitHub](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
 ## 06 · Actividad en GitHub
 
@@ -113,6 +133,12 @@ Macros que generan archivos automáticamente: filtran, transforman y estructuran
 | Servicios Microsoft 365 | SENA | 2022 |
 
 </details>
+
+## 08 · Contacto
+
+Disponible para nuevas oportunidades como desarrollador. Escríbeme o revisa mi código.
+
+[Correo](mailto:andresbohorquezc05@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andresbohorquez5) · [GitHub](https://github.com/Andres3105) · [Hoja de vida](https://andres3105.github.io/cv/CV_Andres_Bohorquez_Es.pdf)
 '''
 EN='''## 01 · About me
 
@@ -126,10 +152,14 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 
 {stack}
 
-**Backend:** C#, .NET 8, .NET Framework, Java, REST APIs.  
-**Data and messaging:** SQL Server, T-SQL, MySQL, RabbitMQ.  
-**Automation and DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
-**Testing and frontend:** Selenium, React, JavaScript, HTML, CSS.
+**Languages:** C#, Java, JavaScript, HTML, CSS.
+**Frameworks:** .NET, Angular.
+**Databases:** SQL Server, MySQL.
+**Integration:** REST APIs, RabbitMQ, PowerShell.
+**Testing and automation:** Selenium WebDriver, Azure DevOps, n8n.
+**Tools:** Git, GitHub, Visual Studio, Excel.
+**Personal projects:** Python (Flask), PHP (Laravel), React, Docker.
+**Methodologies:** Scrum, test cases, traceability.
 
 ## 03 · Electronic invoicing and integration
 
@@ -168,19 +198,35 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 ## 05 · Featured projects
 
-{microservices}
+A selection of my public GitHub repositories.
 
-Decoupled microservices that communicate with each other, containerized using Docker and designed for scalability and maintainability.
+### One store, two architectures
 
-{pokedex}
+The same product CRUD built twice: first as a Flask app with its own views, then as a React frontend separated from a REST API.
 
-An application that consumes APIs and handles dynamic data, integrating frontend and backend with a clear separation of logic and presentation.
+**[Tech store with Flask and Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolith* · Mar 2026
+A single Flask app with Jinja2 templates: CRUD, image upload, dynamic stock control and a responsive Bootstrap 5 interface.
+`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
 
-{automation}
+**[Tech store with React and Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Separated frontend and API* · Mar 2026
+React frontend and Flask REST API communicating over HTTP, with image upload and a layered architecture (models, controllers, routes).
+`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
 
-Macros that generate files automatically, filtering, transforming and structuring data to replace manual processes.
+### Other projects
 
-[Explore my repositories](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
+**[REST API with Laravel and Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Apr 2026
+Product CRUD REST API (v1) built with Laravel and MySQL, orchestrated with Docker Compose alongside phpMyAdmin, with an isolated internal network and persistent data.
+`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+
+**[Token-based access system](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
+Token login, password recovery and user management, built with Web Components (Lit) and Vite.
+`Lit` · `Web Components` · `JavaScript` · `Vite`
+
+**[JavaScript mini projects catalog](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
+14 small apps in plain HTML, CSS and JavaScript: calculator, analog and digital clocks, stopwatch, menus, a Christmas countdown and more.
+`HTML` · `CSS` · `JavaScript`
+
+[See all my repositories on GitHub](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
 
 ## 06 · GitHub activity
 
@@ -219,11 +265,17 @@ Macros that generate files automatically, filtering, transforming and structurin
 | Microsoft 365 Services | SENA | 2022 |
 
 </details>
+
+## 08 · Contact
+
+Available for new developer opportunities. Get in touch or take a look at my code.
+
+[Email](mailto:andresbohorquezc05@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andresbohorquez5) · [GitHub](https://github.com/Andres3105) · [Résumé](https://andres3105.github.io/cv/CV_Andres_Bohorquez_En.pdf)
 '''
 for lang,body in [('es',ES),('en',EN)]:
     es=lang=='es'
-    names=['terminal','stack','pipeline','microservices','pokedex','automation','overview','languages','contributions','snake','isometric']
-    alts=['Terminal de perfil','Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Microservicios .NET','Pokedex App','Automatización de reportes','Estadísticas de GitHub','Lenguajes de repositorios','Calendario de contribuciones','Recorrido animado','Mapa en relieve'] if es else ['Profile terminal','Technology groups','Conceptual invoicing flow','NET microservices','Pokedex App','Report automation','GitHub statistics','Repository languages','Contribution calendar','Animated contribution trail','Contribution relief']
+    names=['terminal','stack','pipeline','overview','languages','contributions','snake','isometric']
+    alts=['Terminal de perfil','Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Estadísticas de GitHub','Lenguajes de repositorios','Calendario de contribuciones','Recorrido animado','Mapa en relieve'] if es else ['Profile terminal','Technology groups','Conceptual invoicing flow','GitHub statistics','Repository languages','Contribution calendar','Animated contribution trail','Contribution relief']
     cards={name:pic(name,lang,alt) for name,alt in zip(names,alts)}
     header=pic('header',lang,'Andrés Bohórquez · Backend Developer')
     nav='**Español** · [English](README.en.md)' if es else '[Español](README.md) · **English**'

@@ -112,10 +112,10 @@ def terminal(t,es):
 # ---------------------------------------------------------------- stack (kanban columns)
 def stack(t,es):
     b=section(t,'02 /','STACK TÉCNICO' if es else 'TECH STACK')
-    groups=[('Backend','{ }',['C#','.NET 8','.NET Framework','Java','REST APIs'],t['purple']),
-            ('Datos · Mensajería' if es else 'Data · Messaging','≡',['SQL Server','T-SQL','MySQL','RabbitMQ'],t['blue']),
+    groups=[('Backend','{ }',['C#','.NET','Java','Python · Flask','PHP · Laravel'],t['purple']),
+            ('Datos · Mensajería' if es else 'Data · Messaging','≡',['SQL Server','MySQL','RabbitMQ','APIs REST' if es else 'REST APIs'],t['blue']),
             ('Automatización · DevOps' if es else 'Automation · DevOps','⟳',['PowerShell','Azure DevOps','Git','Docker','n8n'],t['green']),
-            ('Testing · Frontend','◇',['Selenium','React','JavaScript','HTML','CSS'],t['orange'])]
+            ('Testing · Frontend','◇',['Selenium','React','Angular','JavaScript','HTML · CSS'],t['orange'])]
     cw=(764-3*14)/4
     for i,(label,icon,items,c) in enumerate(groups):
         x=28+i*(cw+14);y=66
@@ -149,103 +149,6 @@ def pipeline(t,es):
     b+=txt(410,370,'validación · estados · excepciones · reintentos' if es else 'validation · status tracking · exceptions · retries',t['muted'],13,500,'middle',True)
     return b
 
-# ---------------------------------------------------------------- projects
-def proj_title(t,title,sub,c,num):
-    b=txt(28,44,title,t['fg'],26,800)
-    x=28
-    for s in sub:
-        g,w=chip(x,58,s,t,c);b+=g;x+=w+8
-    b+=txt(792,44,num,c,40,800,'end',True,'opacity=".18"')
-    return b
-
-def microservices(t,es):
-    c=t['purple']
-    b=proj_title(t,'Microservicios .NET' if es else '.NET Microservices',['C#','.NET','Docker'],c,'P1')
-    # client
-    b+=rect(28,152,98,58,t['panel'],t['line'],10)+txt(77,177,'Client',t['fg'],14,700,'middle')+txt(77,196,'HTTP',t['muted'],11,600,'middle',True)
-    # gateway hexagon
-    gx,gy=230,181
-    hexp=[(gx+44*math.cos(math.radians(a)),gy+44*math.sin(math.radians(a))) for a in range(0,360,60)]
-    b+=poly(hexp,mix(t['panel'],c,.15),c,'stroke-width="2"')+txt(gx,gy-2,'API',c,14,800,'middle',True)+txt(gx,gy+15,'Gateway',t['muted'],11,600,'middle')
-    d0='M126 181H186';b+=path(d0,t['line'],2)+packet(d0,t['blue'],1.6)
-    # docker boundary
-    b+=rect(330,104,450,156,'none',t['blue'],14,'stroke-dasharray="6 5" stroke-opacity=".6"')+txt(766,252,'docker-compose',t['blue'],11,700,'end',True)
-    svcs=[('orders',120),('catalog',166),('users',212)]
-    for k,(name,y) in enumerate(svcs):
-        d=f'M274 181 C304 181 310 {y+15} 350 {y+15}'
-        b+=path(d,t['line'],1.8)+packet(d,c,2.2,k*.45)
-        b+=rect(350,y,190,30,t['panel'],t['line'],8)+rect(350,y,4,30,c,'none',2)+txt(366,y+20,f'{name}-service',t['fg'],13,600,mono=True)+pulse(522,y+15,t['green'],3)
-        # db cylinder
-        dx=610;b+=path(f'M540 {y+15}H{dx}',t['line'],1.5,'stroke-dasharray="3 4"')
-        b+=f'<path d="M{dx} {y+5} v20 a22 6 0 0 0 44 0 v-20" fill="{mix(t["panel"],t["blue"],.12)}" stroke="{t["blue"]}" stroke-width="1.3"/><ellipse cx="{dx+22}" cy="{y+5}" rx="22" ry="6" fill="{t["panel"]}" stroke="{t["blue"]}" stroke-width="1.3"/>'
-        b+=txt(dx+56,y+21,'db',t['muted'],11,600,mono=True)
-    b+=txt(28,284,'Servicios independientes · un datastore por servicio' if es else 'Independent services · one datastore per service',t['muted'],12,500,mono=True)
-    return b
-
-def pokedex(t,es):
-    c=t['pink']
-    b=proj_title(t,'Pokedex App',['REST API','Frontend','Backend'],t['blue'],'P2')
-    # handheld device
-    x,y=28,100
-    b+=rect(x,y,190,150,mix(t['panel'],c,.22),c,16,'stroke-width="1.5"')+circle(x+24,y+22,10,t['blue'],f'stroke="{t["fg"]}" stroke-width="2"')
-    for i,cc in enumerate([t['pink'],t['orange'],t['green']]): b+=circle(x+46+i*12,y+16,3.5,cc)
-    b+=rect(x+16,y+40,158,96,t['bg'],t['line'],8)
-    b+=txt(x+28,y+60,'#042',t['muted'],11,700,mono=True)+txt(x+28,y+78,'entry_42',t['fg'],14,700,mono=True)
-    for i,(lab,v,cc) in enumerate([('HP',.72,t['green']),('ATK',.55,t['orange']),('DEF',.86,t['blue'])]):
-        yy=y+94+i*13
-        b+=txt(x+28,yy+7,lab,t['muted'],9,700,mono=True)+rect(x+56,yy,100,7,t['grid'],'none',3)
-        b+=f'<rect x="{x+56}" y="{yy}" width="{100*v:.0f}" height="7" rx="3" fill="{cc}"><animate attributeName="width" values="0;{100*v:.0f};{100*v:.0f}" keyTimes="0;.25;1" dur="5s" repeatCount="indefinite"/></rect>'
-    # request / response
-    req='M240 150H400';res='M400 200H240'
-    b+=path(req,t['line'],2)+path(res,t['line'],2,'stroke-dasharray="4 4"')
-    b+=packet(req,t['blue'],2.2)+packet(res,t['green'],2.2,1.1)
-    b+=txt(320,140,'GET /pokemon/{id}',t['blue'],12,700,'middle',True)+txt(320,222,'200 OK · JSON',t['green'],12,700,'middle',True)
-    # json panel
-    jx,jy=420,96
-    b+=rect(jx,jy,372,158,t['panel'],t['line'],10)+txt(jx+14,jy+20,'response.json',t['muted'],11,600,mono=True)+path(f'M{jx} {jy+30}H{jx+372}',t['line'])
-    rows=[[('{',t['fg'])],[('  "id": ',t['blue']),('42',t['orange']),(',',t['fg'])],[('  "name": ',t['blue']),('"entry_42"',t['green']),(',',t['fg'])],
-          [('  "types": ',t['blue']),('["grass", "poison"]',t['green']),(',',t['fg'])],[('  "stats": ',t['blue']),('{ hp: 72, atk: 55, def: 86 }',t['purple'])],[('}',t['fg'])]]
-    for i,parts in enumerate(rows):
-        inner=''.join(f'<tspan fill="{cc}">{escape(s)}</tspan>' for s,cc in parts)
-        b+=f'<text x="{jx+14}" y="{jy+52+i*18}" font-size="13" font-family="{MONO}" xml:space="preserve" class="reveal" style="animation-delay:{.3+i*.2:.1f}s">{inner}</text>'
-    return b
-
-def automation(t,es):
-    c=t['green']
-    b=proj_title(t,'Automatización de reportes' if es else 'Report automation',['Excel','VBA','Macros'],c,'P3')
-    # spreadsheet
-    x,y=28,98;cols=[34,70,70,70];rh=21
-    b+=rect(x,y,264,rh*7+2,t['panel'],t['line'],6)
-    keep={1,3,4,6}
-    for r in range(7):
-        yy=y+1+r*rh
-        if r==0: b+=rect(x+1,yy,262,rh,mix(t['panel'],c,.25),'none',5)
-        elif r in keep: b+=rect(x+1,yy,262,rh,mix(t['panel'],c,.08),'none',0)
-        xx=x
-        for k,w in enumerate(cols):
-            if r==0: b+=txt(xx+w/2,yy+15,['#','A','B','C'][k],c,11,700,'middle',True)
-            elif k==0: b+=txt(xx+w/2,yy+15,str(r),t['muted'],10,600,'middle',True)
-            else: b+=rect(xx+10,yy+8,w-20-(r*k%3)*8,5,t['line'],'none',2)
-            xx+=w
-        b+=path(f'M{x} {yy+rh}H{x+264}',t['line'],1)
-    b+=f'<rect x="{x}" y="{y+rh}" width="264" height="{rh}" fill="{c}" opacity=".22" class="motion"><animate attributeName="y" values="{";".join(str(y+1+r*rh) for r in range(1,7))}" dur="3s" calcMode="discrete" repeatCount="indefinite"/></rect>'
-    # gear
-    gx,gy=400,172
-    b+=path(f'M292 {gy}H362',t['line'],2)+packet(f'M292 {gy}H362',c,1.6)+path(f'M438 {gy}H508',t['line'],2)+packet(f'M438 {gy}H508',c,1.6,.8)
-    b+=f'<g class="spin"><circle cx="{gx}" cy="{gy}" r="30" fill="none" stroke="{c}" stroke-width="10" stroke-dasharray="7 5.2"/></g>'
-    b+=circle(gx,gy,24,mix(t['panel'],c,.15),f'stroke="{c}" stroke-width="2"')+txt(gx,gy+5,'VBA',c,13,800,'middle',True)
-    b+=txt(gx,gy+56,'filtrar · transformar' if es else 'filter · transform',t['muted'],11,600,'middle',True)
-    # report document with bar chart
-    rx,ry=508,92
-    b+=f'<path d="M{rx} {ry+8} a8 8 0 0 1 8 -8 h236 l20 20 v142 a8 8 0 0 1 -8 8 h-248 a8 8 0 0 1 -8 -8 z" fill="{t["panel"]}" stroke="{t["line"]}"/>'
-    b+=txt(rx+16,ry+26,'reporte.xlsx' if es else 'report.xlsx',t['fg'],13,700,mono=True)+rect(rx+16,ry+36,120,5,t['line'],'none',2)
-    vals=[.45,.7,.55,.9,.65,.8,1.0]
-    for i,v in enumerate(vals):
-        bh=80*v;bx=rx+22+i*34;by=ry+150-bh
-        b+=f'<rect x="{bx}" y="{by:.0f}" width="22" height="{bh:.0f}" rx="3" fill="{c if i==6 else mix(t["panel"],c,.55)}"><animate attributeName="height" values="0;{bh:.0f};{bh:.0f}" keyTimes="0;.3;1" dur="6s" begin="{i*.1:.1f}s" repeatCount="indefinite"/><animate attributeName="y" values="{ry+150};{by:.0f};{by:.0f}" keyTimes="0;.3;1" dur="6s" begin="{i*.1:.1f}s" repeatCount="indefinite"/></rect>'
-    b+=path(f'M{rx+16} {ry+151}H{rx+262}',t['line'])
-    return b
-
 # ---------------------------------------------------------------- footer
 def footer(t,es):
     h=120
@@ -262,8 +165,5 @@ def generate():
         save('terminal',theme,lang,286,'Terminal — professional profile, illustrative',terminal(t,es),'lines')
         save('stack',theme,lang,346,'Technologies grouped by specialty',stack(t,es),'dots')
         save('pipeline',theme,lang,392,'Conceptual electronic invoicing flow',pipeline(t,es),'grid')
-        save('microservices',theme,lang,300,'.NET microservices — conceptual illustration',microservices(t,es),'dots')
-        save('pokedex',theme,lang,272,'Pokedex App — conceptual illustration',pokedex(t,es),'lines')
-        save('automation',theme,lang,272,'Report automation — conceptual illustration',automation(t,es),'grid')
         save('footer',theme,lang,120,'Profile footer',footer(t,es),'plain')
 if __name__=='__main__': generate()

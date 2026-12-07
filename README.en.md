@@ -34,10 +34,14 @@ Software Analysis and Development Technologist and Systems Engineering student. 
   <img width="100%" src="assets/stack-en-dark.svg" alt="Technology groups">
 </picture>
 
-**Backend:** C#, .NET 8, .NET Framework, Java, REST APIs.  
-**Data and messaging:** SQL Server, T-SQL, MySQL, RabbitMQ.  
-**Automation and DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
-**Testing and frontend:** Selenium, React, JavaScript, HTML, CSS.
+**Languages:** C#, Java, JavaScript, HTML, CSS.
+**Frameworks:** .NET, Angular.
+**Databases:** SQL Server, MySQL.
+**Integration:** REST APIs, RabbitMQ, PowerShell.
+**Testing and automation:** Selenium WebDriver, Azure DevOps, n8n.
+**Tools:** Git, GitHub, Visual Studio, Excel.
+**Personal projects:** Python (Flask), PHP (Laravel), React, Docker.
+**Methodologies:** Scrum, test cases, traceability.
 
 ## 03 · Electronic invoicing and integration
 
@@ -80,31 +84,35 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 ## 05 · Featured projects
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/microservices-en-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/microservices-en-light.svg">
-  <img width="100%" src="assets/microservices-en-dark.svg" alt="NET microservices">
-</picture>
+A selection of my public GitHub repositories.
 
-Decoupled microservices that communicate with each other, containerized using Docker and designed for scalability and maintainability.
+### One store, two architectures
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pokedex-en-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/pokedex-en-light.svg">
-  <img width="100%" src="assets/pokedex-en-dark.svg" alt="Pokedex App">
-</picture>
+The same product CRUD built twice: first as a Flask app with its own views, then as a React frontend separated from a REST API.
 
-An application that consumes APIs and handles dynamic data, integrating frontend and backend with a clear separation of logic and presentation.
+**[Tech store with Flask and Jinja2](https://github.com/Andres3105/Tienda_Tecnologia_Monolitica)** · *Monolith* · Mar 2026
+A single Flask app with Jinja2 templates: CRUD, image upload, dynamic stock control and a responsive Bootstrap 5 interface.
+`Flask` · `Jinja2` · `Bootstrap 5` · `SQLite`
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/automation-en-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/automation-en-light.svg">
-  <img width="100%" src="assets/automation-en-dark.svg" alt="Report automation">
-</picture>
+**[Tech store with React and Flask](https://github.com/Andres3105/Tienda_Tecnologia_Microservicios)** · *Separated frontend and API* · Mar 2026
+React frontend and Flask REST API communicating over HTTP, with image upload and a layered architecture (models, controllers, routes).
+`React` · `Flask` · `SQLAlchemy` · `SQLite` · `REST` · `Bootstrap`
 
-Macros that generate files automatically, filtering, transforming and structuring data to replace manual processes.
+### Other projects
 
-[Explore my repositories](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
+**[REST API with Laravel and Docker](https://github.com/Andres3105/Api-Rest-Laravel-Docker)** · Apr 2026
+Product CRUD REST API (v1) built with Laravel and MySQL, orchestrated with Docker Compose alongside phpMyAdmin, with an isolated internal network and persistent data.
+`Laravel` · `PHP` · `MySQL` · `Docker Compose` · `Apache`
+
+**[Token-based access system](https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso)** · Oct 2023
+Token login, password recovery and user management, built with Web Components (Lit) and Vite.
+`Lit` · `Web Components` · `JavaScript` · `Vite`
+
+**[JavaScript mini projects catalog](https://github.com/Andres3105/Proyectos-JS)** · Nov 2023
+14 small apps in plain HTML, CSS and JavaScript: calculator, analog and digital clocks, stopwatch, menus, a Christmas countdown and more.
+`HTML` · `CSS` · `JavaScript`
+
+[See all my repositories on GitHub](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
 
 ## 06 · GitHub activity
 
@@ -163,6 +171,12 @@ Macros that generate files automatically, filtering, transforming and structurin
 | Microsoft 365 Services | SENA | 2022 |
 
 </details>
+
+## 08 · Contact
+
+Available for new developer opportunities. Get in touch or take a look at my code.
+
+[Email](mailto:andresbohorquezc05@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andresbohorquez5) · [GitHub](https://github.com/Andres3105) · [Résumé](https://andres3105.github.io/cv/CV_Andres_Bohorquez_En.pdf)
 
 ---
 

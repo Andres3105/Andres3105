@@ -37,7 +37,7 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
 **Backend:** C#, .NET 8, .NET Framework, Java, APIs REST.  
 **Datos y mensajería:** SQL Server, T-SQL, MySQL, RabbitMQ.  
 **Automatización y DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
-**Testing y frontend:** Selenium, Angular, JavaScript, HTML, CSS.
+**Testing y frontend:** Selenium, React, JavaScript, HTML, CSS.
 
 ## 03 · Facturación electrónica e integración
 

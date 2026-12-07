@@ -115,7 +115,7 @@ def stack(t,es):
     groups=[('Backend','{ }',['C#','.NET 8','.NET Framework','Java','REST APIs'],t['purple']),
             ('Datos · Mensajería' if es else 'Data · Messaging','≡',['SQL Server','T-SQL','MySQL','RabbitMQ'],t['blue']),
             ('Automatización · DevOps' if es else 'Automation · DevOps','⟳',['PowerShell','Azure DevOps','Git','Docker','n8n'],t['green']),
-            ('Testing · Frontend','◇',['Selenium','Angular','JavaScript','HTML','CSS'],t['orange'])]
+            ('Testing · Frontend','◇',['Selenium','React','JavaScript','HTML','CSS'],t['orange'])]
     cw=(764-3*14)/4
     for i,(label,icon,items,c) in enumerate(groups):
         x=28+i*(cw+14);y=66

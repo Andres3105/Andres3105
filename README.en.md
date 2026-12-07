@@ -37,7 +37,7 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 **Backend:** C#, .NET 8, .NET Framework, Java, REST APIs.  
 **Data and messaging:** SQL Server, T-SQL, MySQL, RabbitMQ.  
 **Automation and DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
-**Testing and frontend:** Selenium, Angular, JavaScript, HTML, CSS.
+**Testing and frontend:** Selenium, React, JavaScript, HTML, CSS.
 
 ## 03 · Electronic invoicing and integration
 

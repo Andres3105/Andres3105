@@ -1,192 +1,173 @@
-<!--
-  Andrés Bohórquez · GitHub Profile README
-  Desarrollador Backend (.NET) · Bogotá, Colombia
-  Los SVG de /assets son autocontenidos y animados (SMIL): no dependen de servicios externos.
--->
+<!-- Profile 2.0 · self-contained SVGs · scripts/build_readme.py -->
 
 <div align="center">
 
-<img width="100%" src="assets/header.svg" alt="Andrés Bohórquez · Desarrollador Backend .NET"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-es-light.svg">
+  <img width="100%" src="assets/header-es-dark.svg" alt="Andrés Bohórquez · Backend Developer">
+</picture>
+
+**Español** · [English](README.en.md)
+
+[Portafolio](https://andres3105.github.io/) · [GitHub](https://github.com/Andres3105) · Bogotá, Colombia
 
 </div>
 
-<br/>
+## 01 · Sobre mí
 
-<div align="center">
+Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en formación. Desarrollo soluciones backend con **C# y .NET**, integraciones con **APIs REST y RabbitMQ**, procedimientos almacenados en **SQL Server** y automatización de despliegues con **PowerShell**. También tengo experiencia en automatización de pruebas y gobierno de datos. Aprendo rápido, trabajo en equipo y comunico con claridad.
 
-<!-- Descomenta y completa con tus datos reales:
-[![Gmail](https://img.shields.io/badge/TU_CORREO%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:TU_CORREO@gmail.com)
-&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/TU_PERFIL)
-&nbsp;
--->
-[![GitHub](https://img.shields.io/badge/Andres3105-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Andres3105)
-&nbsp;
-[![Ubicación](https://img.shields.io/badge/Bogot%C3%A1%2C%20Colombia-34495E?style=flat-square&logo=googlemaps&logoColor=white)](#)
-&nbsp;
-[![Disponibilidad](https://img.shields.io/badge/Abierto%20a%20oportunidades-2ea043?style=flat-square)](#)
+> *La disciplina y la constancia superan al talento.*
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/terminal-es-light.svg">
+  <img width="100%" src="assets/terminal-es-dark.svg" alt="Terminal de perfil">
+</picture>
 
-<br/>
+## 02 · Tecnologías
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-es-light.svg">
+  <img width="100%" src="assets/stack-es-dark.svg" alt="Tecnologías agrupadas">
+</picture>
 
-## ◈ &nbsp;Sobre mí
+**Backend:** C#, .NET 8, .NET Framework, Java, APIs REST.  
+**Datos y mensajería:** SQL Server, T-SQL, MySQL, RabbitMQ.  
+**Automatización y DevOps:** PowerShell, Azure DevOps, Git, Docker, n8n.  
+**Testing y frontend:** Selenium, Angular, JavaScript, HTML, CSS.
 
-Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en formación. Trabajo en desarrollo backend con **C# y .NET**, integración de sistemas con **APIs REST y RabbitMQ**, procedimientos almacenados en **SQL Server** y automatización de despliegues con **PowerShell**. También tengo experiencia en automatización de pruebas y en gestión de datos. Aprendo rápido, me gusta el trabajo en equipo y comunico con claridad.
+## 03 · Facturación electrónica e integración
 
-> *"La disciplina y la constancia superan al talento."*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-es-light.svg">
+  <img width="100%" src="assets/pipeline-es-dark.svg" alt="Diagrama conceptual de facturación electrónica">
+</picture>
 
-<div align="center">
+Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requisitos de la **DIAN**, con mapeo de DTO y validación de XML y JSON. Los workers procesan de forma asíncrona, consultan estados, manejan excepciones y reintentan; los datos salen de procedimientos almacenados de SQL Server. El diagrama es una representación conceptual, no documentación interna de la empresa.
 
-<img width="85%" src="assets/terminal.svg" alt="Terminal animada: whoami, cat stack.txt, git log"/>
+## 04 · Experiencia profesional
 
-</div>
+### Sistran Colombia S.A. · Analista Programador
+**Abr 2026 — Nov 2026**
 
-<br/>
+- Participé en la adaptación del componente de facturación electrónica de SBS Seguros, integrando a Estupendo con C#, .NET Framework y .NET 8.
+- Desarrollé y adapté librerías y workers con APIs REST y RabbitMQ; escribí procedimientos almacenados y scripts T-SQL para extracción y validación según cada modalidad de facturación.
+- Creé herramientas PowerShell para instalar, configurar y desinstalar aplicaciones, servicios Windows y sitios en IIS.
+- Realicé pruebas de integración, depuración con logs y control de cambios con Git y Azure DevOps.
 
----
+`C#` · `.NET 8` · `RabbitMQ` · `SQL Server` · `PowerShell` · `UBL 2.1` · `Azure DevOps`
 
-## ◈ &nbsp;Tecnologías
+### Sistran Colombia S.A. · Estudiante de Programación
+**Nov 2024 — Oct 2025**
 
-<div align="center">
+- Desarrollo con enfoque en APIs REST y automatizaciones en n8n; gestión de ramas, merges y pull requests en Git.
+- Automaticé pruebas en C# integradas con Azure DevOps, ejecución iterativa de casos y reportes automáticos; pruebas con Selenium WebDriver en Visual Studio.
+- Documenté casos de prueba, historias de usuario, tareas y bugs en Azure DevOps.
 
-<img width="100%" src="assets/stack.svg" alt="C#, .NET, Java, JavaScript, HTML, CSS, Angular, SQL Server, T-SQL, MySQL, RabbitMQ, APIs REST, PowerShell, Selenium, Azure DevOps, Git, n8n"/>
+`C#` · `Selenium` · `Azure DevOps` · `n8n` · `Git`
 
-</div>
+### Banco Popular S.A. · Practicante Gobierno de Datos
+**Dic 2023 — Jun 2024**
 
-<br/>
+- Actualicé archivos de referencia y mantuve la calidad de datos según las reglas establecidas.
+- Apoyé la actualización del modelo de gobierno de información, preparé informes de calidad con tableros y colaboré en pruebas de datos críticos con líderes de dominio.
 
----
+`Calidad de datos` · `Gobierno de datos` · `Tableros` · `Excel`
 
-## ◈ &nbsp;Lo que construí
+## 05 · Proyectos destacados
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/microservices-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/microservices-es-light.svg">
+  <img width="100%" src="assets/microservices-es-dark.svg" alt="Microservicios .NET">
+</picture>
 
-<img width="100%" src="assets/pipeline.svg" alt="Flujo de facturación electrónica: SQL Server, mapeo DTO, XML UBL 2.1, RabbitMQ, worker .NET y proveedor Estupendo"/>
+Microservicios desacoplados que se comunican entre sí, contenerizados con Docker y pensados para escalar y mantenerse con facilidad.
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pokedex-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pokedex-es-light.svg">
+  <img width="100%" src="assets/pokedex-es-dark.svg" alt="Pokedex App">
+</picture>
 
-Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requisitos de la **DIAN**, con mapeo de DTO y validación de XML y JSON. Los workers procesan de forma asíncrona, consultan estados, manejan excepciones y reintentan; los datos salen de procedimientos almacenados en SQL Server.
+Aplicación que consume APIs y maneja datos dinámicos, con integración frontend-backend y una estructura clara entre lógica y presentación.
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/automation-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/automation-es-light.svg">
+  <img width="100%" src="assets/automation-es-dark.svg" alt="Automatización de reportes">
+</picture>
 
----
+Macros que generan archivos automáticamente: filtran, transforman y estructuran datos para reemplazar procesos manuales.
 
-## ◈ &nbsp;Experiencia
+[Explorar mis repositorios](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
-<table width="100%">
-<tr>
-<td width="140px" valign="top" align="center">
+## 06 · Actividad en GitHub
 
-**Abr 2026**<br/>**— Nov 2026**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/overview-es-light.svg">
+  <img width="100%" src="assets/overview-es-dark.svg" alt="Estadísticas de GitHub">
+</picture>
 
-</td>
-<td valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/languages-es-light.svg">
+  <img width="100%" src="assets/languages-es-dark.svg" alt="Lenguajes de repositorios">
+</picture>
 
-### Sistran Colombia S.A &nbsp;·&nbsp; Analista Programador
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contributions-es-light.svg">
+  <img width="100%" src="assets/contributions-es-dark.svg" alt="Calendario de contribuciones">
+</picture>
 
-Participé en la adaptación del componente de facturación electrónica de **SBS Seguros**, integrando al proveedor Estupendo con **C#, .NET Framework y .NET 8**. Desarrollé y adapté librerías y workers con **APIs REST y RabbitMQ**, y escribí procedimientos almacenados y scripts **T-SQL** para extraer y validar información según las reglas de cada modalidad de facturación. Creé herramientas en **PowerShell** para instalar, configurar y desinstalar aplicaciones, servicios Windows y sitios en IIS. Hice pruebas de integración, depuración con logs y control de cambios con Git y Azure DevOps.
+<details>
+<summary>Ver recorridos animados y mapa en relieve</summary>
 
-`C#` &nbsp;`.NET 8` &nbsp;`RabbitMQ` &nbsp;`SQL Server` &nbsp;`PowerShell` &nbsp;`UBL 2.1` &nbsp;`Azure DevOps`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-es-light.svg">
+  <img width="100%" src="assets/snake-es-dark.svg" alt="Recorrido animado">
+</picture>
 
-</td>
-</tr>
-<tr><td colspan="2"><br/></td></tr>
-<tr>
-<td width="140px" valign="top" align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/isometric-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/isometric-es-light.svg">
+  <img width="100%" src="assets/isometric-es-dark.svg" alt="Mapa en relieve">
+</picture>
 
-**Nov 2024**<br/>**— Oct 2025**
+</details>
 
-</td>
-<td valign="top">
+*Datos generados con GitHub Actions. Las contribuciones reflejan los datos accesibles al token de la automatización; los lenguajes se calculan por bytes de código de repositorios públicos propios, excluyendo forks.*
 
-### Sistran Colombia S.A &nbsp;·&nbsp; Estudiante de Programación
-
-Desarrollo de software con enfoque en **APIs REST** y automatizaciones en **n8n**. Gestión de Git (ramas, merges, pull requests) para asegurar trazabilidad. Automaticé pruebas en **C#** integradas con Azure DevOps, con ejecución iterativa de casos de prueba y reportes automáticos, y pruebas con **Selenium WebDriver** en Visual Studio. Documenté casos de prueba, historias de usuario, tareas y bugs en Azure DevOps.
-
-`C#` &nbsp;`Selenium` &nbsp;`Azure DevOps` &nbsp;`n8n` &nbsp;`Git`
-
-</td>
-</tr>
-<tr><td colspan="2"><br/></td></tr>
-<tr>
-<td width="140px" valign="top" align="center">
-
-**Dic 2023**<br/>**— Jun 2024**
-
-</td>
-<td valign="top">
-
-### Banco Popular S.A &nbsp;·&nbsp; Practicante Gobierno de Datos
-
-Actualicé archivos de datos de referencia para garantizar su precisión y mantuve la calidad de los datos según las reglas establecidas. Apoyé la actualización del modelo de gobierno de información, preparé informes de calidad de datos con tableros de control y colaboré en pruebas de calidad de datos críticos junto con líderes de dominio.
-
-`Calidad de datos` &nbsp;`Gobierno de datos` &nbsp;`Tableros` &nbsp;`Excel`
-
-</td>
-</tr>
-</table>
-
-<br/>
-
----
-
-## ◈ &nbsp;Educación
+## 07 · Educación
 
 | Período | Institución | Título |
 |:---|:---|:---|
-| En curso · Octavo sem. | Corporación Universitaria Minuto de Dios | Ingeniería de Sistemas |
+| En curso · Octavo semestre | Corporación Universitaria Minuto de Dios | Ingeniería de Sistemas |
 | 2024 | SENA | Tecnólogo en Análisis y Desarrollo de Software |
 | 2022 | SENA | Técnico en Programación de Software |
 
-<br/>
-
----
-
-## ◈ &nbsp;Formación complementaria
-
-<div align="center">
+<details>
+<summary>Formación complementaria</summary>
 
 | Curso | Institución | Año |
-|:---|:---:|:---:|
-| ![Excel](https://img.shields.io/badge/Microsoft%20Excel%202016-217346?style=flat&logo=microsoftexcel&logoColor=white) | SENA | 2023 |
-| ![PowerPoint](https://img.shields.io/badge/Microsoft%20PowerPoint%202010-B7472A?style=flat&logo=microsoftpowerpoint&logoColor=white) | SENA | 2023 |
-| ![Microsoft 365](https://img.shields.io/badge/Servicios%20Microsoft%20365-D83B01?style=flat&logo=microsoftoffice&logoColor=white) | SENA | 2022 |
+|:---|:---|:---:|
+| Microsoft Excel 2016 | SENA | 2023 |
+| Microsoft PowerPoint 2010 | SENA | 2023 |
+| Servicios Microsoft 365 | SENA | 2022 |
 
-</div>
-
-<br/>
+</details>
 
 ---
 
-## ◈ &nbsp;Proyectos destacados
-
-### Arquitectura de Microservicios (.NET)
-Microservicios desacoplados que se comunican entre sí, contenerizados con Docker y pensados para escalar y mantenerse con facilidad.
-`C#` · `.NET` · `Docker` · `Microservicios`
-
----
-
-### Pokedex App
-Aplicación que consume APIs y maneja datos dinámicos, con integración frontend-backend y una estructura clara entre lógica y presentación.
-`Consumo de APIs` · `Frontend` · `Backend`
-
----
-
-### Automatización de Reportes (Excel)
-Macros que generan archivos de forma automática: filtran, transforman y estructuran datos para reemplazar procesos manuales.
-`Excel` · `Macros` · `Automatización`
-
-<br/>
-
----
-
-<div align="center">
-
-*Bogotá, Colombia &nbsp;·&nbsp; abierto a oportunidades como desarrollador backend*
-
-<img width="100%" src="assets/footer.svg" alt=""/>
-
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-es-light.svg">
+  <img width="100%" src="assets/footer-es-dark.svg" alt="Gracias por visitar mi perfil">
+</picture>

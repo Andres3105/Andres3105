@@ -140,31 +140,7 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 <br>
 
-### `05` &nbsp;Actividad
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/overview-es-light.svg">
-  <img width="100%" src="assets/overview-es-dark.svg" alt="Estadísticas de GitHub">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/languages-es-light.svg">
-  <img width="100%" src="assets/languages-es-dark.svg" alt="Lenguajes de repositorios">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-es-light.svg">
-  <img width="100%" src="assets/snake-es-dark.svg" alt="Calendario de contribuciones animado">
-</picture>
-
-*Datos generados con GitHub Actions. Las contribuciones reflejan los datos accesibles al token de la automatización; los lenguajes se calculan por bytes de código de repositorios públicos propios, excluyendo forks.*
-
-<br>
-
-### `06` &nbsp;Educación
+### `05` &nbsp;Educación
 
 | Período | Institución | Título |
 |:---|:---|:---|
@@ -185,7 +161,7 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 <br>
 
-### `07` &nbsp;Contacto
+### `06` &nbsp;Contacto
 
 Disponible para nuevas oportunidades como desarrollador. Escríbeme o revisa mi código.
 

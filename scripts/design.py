@@ -1,157 +1,95 @@
 """Self-contained SVG design system; Python standard library only.
 
-Each graphic has its own visual language (orbit header, kanban stack,
-circuit pipeline, topology, device mockup, spreadsheet, etc.) so the
-profile does not repeat the same card template over and over.
+One visual language for the whole profile: neutral greys, a single accent
+colour, hairlines, HUD corner marks and slow, discreet motion.
 """
 from pathlib import Path
 from html import escape
-import math
+import textwrap
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'
 THEMES={
-'dark':dict(bg='#0d1117',panel='#161e2a',line='#303c50',fg='#f0f6fc',muted='#a5b4c8',blue='#65b5ff',purple='#b9a1ff',green='#56d88a',orange='#ffad71',pink='#ff8fac',grid='#263449',heat=['#1b2838','#164c48','#13766c','#15988a','#59dfbd']),
-'light':dict(bg='#f6f8fc',panel='#ffffff',line='#d2dce9',fg='#18263c',muted='#52637a',blue='#0969da',purple='#7042bd',green='#187747',orange='#a64d0b',pink='#ae3463',grid='#dce5ef',heat=['#e0e8f0','#c1e9dd','#75c9b2','#29977c','#16654f'])}
+'dark':dict(bg='#0b0f15',line='#1e2937',fg='#e6edf3',muted='#8493a6',accent='#5ce1e6',dot='#1a2430',
+            heat=['#151d28','#163a44','#22656f','#35979f','#5ce1e6']),
+'light':dict(bg='#ffffff',line='#dbe2ea',fg='#0f1a2a',muted='#5a6879',accent='#0b7285',dot='#e3e9f0',
+             heat=['#edf1f5','#c3e3e8','#82c3cd','#3d98a8','#0b7285'])}
 W=820
 SANS='system-ui,Segoe UI,Arial,sans-serif'
-MONO='ui-monospace,Consolas,monospace'
+MONO='ui-monospace,SFMono-Regular,Consolas,monospace'
 
-def txt(x,y,s,c,size=18,weight=400,anchor='start',mono=False,extra=''):
+def txt(x,y,s,c,size=15,weight=400,anchor='start',mono=False,extra=''):
     return f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" font-family="{MONO if mono else SANS}" {extra}>{escape(str(s))}</text>'
-def rect(x,y,w,h,fill,stroke='none',r=12,extra=''):
+def rect(x,y,w,h,fill,stroke='none',r=2,extra=''):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" {extra}/>'
-def path(d,c,width=1.5,extra=''):
+def path(d,c,width=1,extra=''):
     return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" {extra}/>'
 def circle(x,y,r,c,extra=''):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {extra}/>'
-def poly(pts,fill,stroke='none',extra=''):
-    return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in pts)}" fill="{fill}" stroke="{stroke}" {extra}/>'
-def packet(d,c,dur=3,delay=0,r=4):
-    return f'<circle r="{r}" fill="{c}" class="motion"><animateMotion path="{d}" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/></circle>'
-def pulse(x,y,c,r=5):
-    return circle(x,y,r,c)+f'<circle cx="{x}" cy="{y}" r="{r+1}" fill="none" stroke="{c}" class="motion"><animate attributeName="r" values="{r+1};{r+8};{r+1}" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.8s" repeatCount="indefinite"/></circle>'
-def mix(a,b,k):
-    """Blend hex colour a toward b by k (0..1)."""
-    a=[int(a[i:i+2],16) for i in (1,3,5)];b=[int(b[i:i+2],16) for i in (1,3,5)]
-    return '#'+''.join(f'{round(x+(y-x)*k):02x}' for x,y in zip(a,b))
-def wave(y,amp,period,width,c,opacity,dur,reverse=False,fill_to=None):
-    """Seamless horizontal wave, translated by one period block for looping."""
-    half=period/2;n=int((width+W)/half)+2
-    d=f'M0 {y} q{half/2} {-amp} {half} 0'+f' t{half} 0'*(n-1)
-    if fill_to is not None: d+=f' V{fill_to} H0 Z'
-    shift=-(W//period)*period if not reverse else 0
-    start=0 if not reverse else -(W//period)*period
-    end=shift if not reverse else 0
-    f=c if fill_to is not None else 'none'
-    s='none' if fill_to is not None else c
-    return f'<path d="{d}" fill="{f}" stroke="{s}" stroke-width="1.5" opacity="{opacity}"><animateTransform attributeName="transform" type="translate" from="{start} 0" to="{end} 0" dur="{dur}s" repeatCount="indefinite"/></path>'
+def pulse(x,y,c,r=4):
+    return circle(x,y,r,c)+f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{c}" class="motion"><animate attributeName="r" values="{r};{r+9}" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.8s" repeatCount="indefinite"/></circle>'
+def packet(d,c,dur=4,delay=0,r=3):
+    return f'<circle r="{r}" fill="{c}" class="motion" opacity="0"><set attributeName="opacity" to="1" begin="{delay}s"/><animateMotion path="{d}" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/></circle>'
+def label(t,s,right=''):
+    """Small HUD caption used at the top of a panel."""
+    b=rect(28,25,6,6,t['accent'],'none',0)+txt(44,32,s,t['muted'],12,600,mono=True,extra='letter-spacing="2.5"')
+    if right: b+=txt(792,32,right,t['muted'],11,500,'end',True)
+    return b
 
-BG={'grid','dots','plain','glow','lines'}
-def svg(h,t,title,body,bg='grid',defs=''):
-    pattern={'grid':f'<pattern id="bgp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="{t["grid"]}" stroke-width="1" fill="none"/></pattern>',
-             'dots':f'<pattern id="bgp" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="{t["grid"]}"/></pattern>',
-             'lines':f'<pattern id="bgp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V14" stroke="{t["grid"]}" stroke-width="1"/></pattern>'}.get(bg,'')
-    layer=f'<rect width="820" height="{h}" fill="url(#bgp)" opacity=".55"/>' if pattern else ''
-    glow=f'<radialGradient id="glow" cx="78%" cy="40%" r="60%"><stop stop-color="{t["purple"]}" stop-opacity=".22"/><stop offset=".55" stop-color="{t["blue"]}" stop-opacity=".07"/><stop offset="1" stop-color="{t["bg"]}" stop-opacity="0"/></radialGradient>'
-    glowrect=f'<rect width="820" height="{h}" fill="url(#glow)"/>' if bg in ('glow','plain') else ''
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title><defs>{pattern}{glow}<linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{t['blue']}"/><stop offset=".55" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['pink']}"/></linearGradient><clipPath id="frame"><rect x="1" y="1" width="818" height="{h-2}" rx="16"/></clipPath>{defs}</defs><style>.motion{{pointer-events:none}} .cursor{{animation:blink 1.3s step-end infinite}} .reveal{{animation:reveal .6s ease-out both}} .rise{{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}} .spin{{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}} @keyframes reveal{{from{{opacity:0}}to{{opacity:1}}}} @keyframes rise{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}} @keyframes blink{{50%{{opacity:0}}}} @keyframes spin{{to{{transform:rotate(360deg)}}}} @media(prefers-reduced-motion:reduce){{.motion{{display:none!important}} .cursor,.reveal,.rise,.spin{{animation:none!important;opacity:1!important}}}}</style><g clip-path="url(#frame)">{rect(1,1,818,h-2,t['bg'],'none',16)}{layer}{glowrect}{body}</g>{rect(1,1,818,h-2,'none',t['line'],16)}</svg>'''
-def save(name,theme,lang,h,title,body,bg='grid',defs=''):
-    p=ASSETS/f'{name}-{lang}-{theme}.svg'; p.parent.mkdir(exist_ok=True); p.write_text(svg(h,THEMES[theme],title,body,bg,defs),encoding='utf-8')
-def tag(x,y,w,label,t,c):
-    return rect(x,y,w,32,t['panel'],t['line'],8)+circle(x+13,y+16,3,c)+txt(x+24,y+21,label,t['fg'],13,600,mono=True)
-def section(t,num,label):
-    return txt(28,33,num,t['blue'],13,700,mono=True)+txt(70,33,label,t['muted'],13,600,mono=True)+path('M28 46H792',t['line'])
-def chip(x,y,label,t,c):
-    """Small pill label with a coloured outline, returns (svg, width)."""
-    w=len(label)*7.6+22
-    return rect(x,y,w,24,mix(t['bg'],c,.12),c,12,'stroke-opacity=".55"')+txt(x+w/2,y+16.5,label,c,12,600,'middle',True),w
+def svg(h,t,title,body,defs=''):
+    c=t['accent']
+    corners=''.join(path(d,c,1.5) for d in (f'M1 17V1H17',f'M803 1H819V17',f'M819 {h-17}V{h-1}H803',f'M17 {h-1}H1V{h-17}'))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title><defs><pattern id="bgp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="{t['dot']}"/></pattern>{defs}</defs><style>.motion{{pointer-events:none}} .rise{{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}} .blink{{animation:blink 1.2s step-end infinite}} .spin{{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}} .back{{animation-direction:reverse;animation-duration:44s}} @keyframes rise{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}} @keyframes blink{{50%{{opacity:0}}}} @keyframes spin{{to{{transform:rotate(360deg)}}}} @media(prefers-reduced-motion:reduce){{.motion{{display:none!important}} .rise,.blink,.spin{{animation:none!important}}}}</style>{rect(1,1,818,h-2,t['bg'],'none',0)}{rect(1,1,818,h-2,'url(#bgp)','none',0)}{body}{rect(1,1,818,h-2,'none',t['line'],0)}{corners}</svg>'''
+def save(name,theme,lang,h,title,body,defs=''):
+    p=ASSETS/f'{name}-{lang}-{theme}.svg'; p.parent.mkdir(exist_ok=True); p.write_text(svg(h,THEMES[theme],title,body,defs),encoding='utf-8')
 
 # ---------------------------------------------------------------- header
 def header(t,es):
-    b=''
-    # orbit system on the right
-    cx,cy=650,152
-    for r,dash,dur,c,label_r in [(118,'2 7',40,t['line'],None),(86,'4 6',26,t['line'],None),(54,'none',18,t['line'],None)]:
-        b+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c}" stroke-width="1.2" stroke-dasharray="{dash}"/>'
-    orbs=[(54,0,t['blue'],7,'C#'),(54,180,t['purple'],7,'.NET 8'),(86,60,t['orange'],12,'RabbitMQ'),(86,250,t['green'],12,'SQL Server'),(118,130,t['pink'],18,'REST'),(118,320,t['blue'],18,'PowerShell')]
-    for r,a0,c,dur,label in orbs:
-        x=cx+r*math.cos(math.radians(a0));y=cy+r*math.sin(math.radians(a0))
-        b+=f'<g><circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{c}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{c}" opacity=".18"/><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="{dur*3}s" repeatCount="indefinite"/></g>'
-    b+=circle(cx,cy,32,t['panel'],f'stroke="{t["purple"]}" stroke-width="1.5"')+circle(cx,cy,40,'none',f'stroke="url(#ink)" stroke-width="1" opacity=".6"')
-    b+=txt(cx,cy+6,'</>',t['purple'],17,700,'middle',True)
-    # left column
-    b+=txt(44,70,'<BackendDeveloper />' if not es else '<DesarrolladorBackend />',t['blue'],15,600,mono=True,extra='class="reveal"')
-    b+=txt(42,132,'Andrés',t['fg'],56,800,extra='class="rise" letter-spacing="-1"')
-    b+=f'<text x="42" y="190" font-size="56" font-weight="800" font-family="{SANS}" fill="url(#ink)" letter-spacing="-1" class="rise" style="animation-delay:.12s">Bohórquez</text>'
-    b+=txt(44,224,'C# · .NET · APIs REST · RabbitMQ · SQL Server' if es else 'C# · .NET · REST APIs · RabbitMQ · SQL Server',t['muted'],15,500,mono=True,extra='class="reveal" style="animation-delay:.3s"')
-    w=212 if es else 194
-    b+=rect(42,244,w,32,mix(t['bg'],t['green'],.14),t['green'],16,'stroke-opacity=".5"')+pulse(60,260,t['green'],4)+txt(74,265,'Abierto a oportunidades' if es else 'Open to opportunities',t['green'],13,700)
-    b+=txt(42+w+16,265,'Bogotá, CO',t['muted'],13,600,mono=True)
-    b+=wave(296,5,164,W,t['purple'],.35,12)+wave(300,4,205,W,t['blue'],.35,16,True)
+    a=t['accent']
+    b=txt(44,60,'BACKEND DEVELOPER',a,13,600,mono=True,extra='letter-spacing="6"')
+    b+=f'<text x="41" y="124" font-size="52" font-family="{SANS}" fill="{t["fg"]}" letter-spacing="-1" class="rise"><tspan font-weight="300">Andrés </tspan><tspan font-weight="700">Bohórquez</tspan></text>'
+    b+=txt(44,162,'C#  /  .NET  /  APIs REST  /  RabbitMQ  /  SQL Server' if es else 'C#  /  .NET  /  REST APIs  /  RabbitMQ  /  SQL Server',t['muted'],14,500,mono=True,extra='xml:space="preserve"')
+    b+=path('M44 188H520',t['line'])+path('M44 188H104',a,2)
+    b+=pulse(49,218,a,3.5)+txt(66,223,('Abierto a oportunidades' if es else 'Open to opportunities')+'  ·  Bogotá, CO',t['fg'],13,500,mono=True,extra='xml:space="preserve"')
+    cx,cy=682,130
+    b+=circle(cx,cy,92,'none',f'stroke="{t["line"]}"')
+    b+=circle(cx,cy,92,'none',f'stroke="{a}" stroke-width="1.5" stroke-dasharray="70 508" class="spin"')
+    b+=circle(cx,cy,72,'none',f'stroke="{t["muted"]}" stroke-opacity=".5" stroke-dasharray="2 8" class="spin back"')
+    b+=circle(cx,cy,52,'none',f'stroke="{a}" stroke-opacity=".6" stroke-dasharray="110 53" class="spin"')
+    b+=path(f'M{cx} {cy-32}L{cx+28} {cy-16}V{cy+16}L{cx} {cy+32}L{cx-28} {cy+16}V{cy-16}Z',a,1.5)
+    b+=txt(cx,cy+7,'AB',t['fg'],20,700,'middle',True)
     return b
 
-# ---------------------------------------------------------------- terminal
-def terminal(t,es):
-    b=rect(19,18,782,250,t['panel'],t['line'],12)+rect(19,18,782,40,mix(t['panel'],t['line'],.35),'none',12)+rect(19,46,782,12,mix(t['panel'],t['line'],.35),'none',0)+path('M19 58H801',t['line'])
-    for i,c in enumerate([t['pink'],t['orange'],t['green']]): b+=circle(39+i*18,38,5.5,c)
-    b+=txt(410,43,'andres@backend: ~/perfil' if es else 'andres@backend: ~/profile',t['muted'],13,600,'middle',True)
-    b+=txt(785,43,'bash',t['muted'],12,500,'end',True)
-    lines=[[('➜ ',t['green']),('~ ',t['blue']),('dotnet run --profile',t['fg'])],
-           [('  name    ',t['muted']),('"Andrés Bohórquez"',t['orange'])],
-           [('  role    ',t['muted']),('"Backend Developer · C# / .NET"' ,t['orange'])],
-           [('  stack   ',t['muted']),('[SQL Server, RabbitMQ, REST, PowerShell]',t['purple'])],
-           [('  status  ',t['muted']),('✔ ',t['green']),('Abierto a oportunidades' if es else 'Open to opportunities',t['green'])],
-           [('➜ ',t['green']),('~ ',t['blue']),('git commit -m ',t['fg']),('"seguir aprendiendo"' if es else '"keep learning"',t['orange'])]]
-    for i,parts in enumerate(lines):
-        y=88+i*27
-        inner=''.join(f'<tspan fill="{c}">{escape(s)}</tspan>' for s,c in parts)
-        b+=f'<text x="40" y="{y}" font-size="16" font-weight="500" font-family="{MONO}" xml:space="preserve" class="reveal" style="animation-delay:{i*.5}s">{inner}</text>'
-    b+=rect(40,239,10,17,t['green'],'none',1,'class="cursor"')
-    return b
-
-# ---------------------------------------------------------------- stack (kanban columns)
+# ---------------------------------------------------------------- stack
 def stack(t,es):
-    b=section(t,'02 /','STACK TÉCNICO' if es else 'TECH STACK')
-    groups=[('Backend','{ }',['C#','.NET','Java','Python · Flask','PHP · Laravel'],t['purple']),
-            ('Datos · Mensajería' if es else 'Data · Messaging','≡',['SQL Server','MySQL','RabbitMQ','APIs REST' if es else 'REST APIs'],t['blue']),
-            ('Automatización · DevOps' if es else 'Automation · DevOps','⟳',['PowerShell','Azure DevOps','Git','Docker','n8n'],t['green']),
-            ('Testing · Frontend','◇',['Selenium','React','Angular','JavaScript','HTML · CSS'],t['orange'])]
-    cw=(764-3*14)/4
-    for i,(label,icon,items,c) in enumerate(groups):
-        x=28+i*(cw+14);y=66
-        g=rect(x,y,cw,262,t['panel'],t['line'],14)+rect(x,y,cw,5,c,'none',2)
-        g+=rect(x+14,y+20,34,34,mix(t['panel'],c,.18),'none',9)+txt(x+31,y+43,icon,c,17,700,'middle',True)
-        g+=txt(x+58,y+34,label.split(' · ')[0],t['fg'],14,700)
-        g+=txt(x+58,y+50,(label.split(' · ')[1] if ' · ' in label else ('Servicios' if es else 'Services')),t['muted'],11,600,mono=True)
-        for j,item in enumerate(items):
-            yy=y+72+j*36
-            g+=f'<g class="rise" style="animation-delay:{i*.15+j*.08:.2f}s">'+rect(x+12,yy,cw-24,28,mix(t['bg'],c,.06),'none',7)+rect(x+12,yy,3,28,c,'none',1.5)+txt(x+26,yy+19,item,t['fg'],13,600,mono=True)+'</g>'
-        b+=g
+    b=label(t,'STACK')
+    groups=[('Backend',['C#','.NET','Java','Python · Flask','PHP · Laravel']),
+            ('Datos' if es else 'Data',['SQL Server','MySQL','RabbitMQ','APIs REST' if es else 'REST APIs']),
+            ('DevOps',['PowerShell','Azure DevOps','Git','Docker','n8n']),
+            ('Web · QA',['Angular','React','JavaScript','HTML · CSS','Selenium'])]
+    for i,(name,items) in enumerate(groups):
+        x=28+i*196
+        g=txt(x,76,name,t['fg'],17,600)+path(f'M{x} 90H{x+172}',t['line'])+path(f'M{x} 90H{x+28}',t['accent'],2)
+        for j,item in enumerate(items): g+=txt(x,119+j*27,item,t['muted'],14,500,mono=True)
+        b+=f'<g class="rise" style="animation-delay:{i*.15:.2f}s">{g}</g>'
     return b
 
-# ---------------------------------------------------------------- pipeline (circuit)
+# ---------------------------------------------------------------- pipeline
 def pipeline(t,es):
-    b=section(t,'03 /','FACTURACIÓN ELECTRÓNICA · ESQUEMA CONCEPTUAL' if es else 'ELECTRONIC INVOICING · CONCEPTUAL FLOW')
-    nodes=[('SQL','SQL Server','Stored procedures',t['blue']),('DTO','DTO','Mapeo' if es else 'Mapping',t['purple']),('XML','UBL 2.1','XML / JSON',t['blue']),
-           ('MQ','RabbitMQ','Message queue',t['orange']),('⚙','.NET Worker','Async',t['purple']),('API','Estupendo','REST API',t['green'])]
-    pos=[(130,112),(410,112),(690,112),(690,262),(410,262),(130,262)]
-    track='M130 112 H690 C778 112 778 262 690 262 H130'
-    b+=path(track,t['line'],10,'opacity=".45"')+path(track,t['grid'],2,'stroke-dasharray="1 9"')
-    for k,c in enumerate([t['blue'],t['purple'],t['orange'],t['green']]):
-        b+=packet(track,c,8,k*2,5)
-    for (x,y),(glyph,title,sub,c) in zip(pos,nodes):
-        b+=circle(x,y,38,t['bg'])+circle(x,y,34,mix(t['panel'],c,.14),f'stroke="{c}" stroke-width="2"')
-        b+=f'<circle cx="{x}" cy="{y}" r="42" fill="none" stroke="{c}" stroke-width="1" stroke-dasharray="3 6" class="spin" opacity=".7"/>'
-        b+=txt(x,y+6,glyph,c,17 if len(glyph)<3 else 15,800,'middle',True)
-        ly=y+60 if y<200 else y+60
-        b+=txt(x+(0),ly,title,t['fg'],15,700,'middle')+txt(x,ly+17,sub,t['muted'],12,500,'middle',True)
-    b+=txt(410,214,'⇢ procesamiento asíncrono ⇢' if es else '⇢ asynchronous processing ⇢',t['muted'],12,600,'middle',True)
-    b+=txt(410,370,'validación · estados · excepciones · reintentos' if es else 'validation · status tracking · exceptions · retries',t['muted'],13,500,'middle',True)
+    a=t['accent']
+    b=label(t,'FACTURACIÓN ELECTRÓNICA' if es else 'ELECTRONIC INVOICING','esquema conceptual' if es else 'conceptual flow')
+    nodes=[('SQL Server','Procedures'),('DTO','Mapeo' if es else 'Mapping'),('UBL 2.1','XML / JSON'),('RabbitMQ','Queue'),('.NET Worker','Async'),('Estupendo','REST API')]
+    xs=[80+i*132 for i in range(6)]
+    d=f'M{xs[0]} 92H{xs[-1]}'
+    b+=path(d,t['line'],1.5)+packet(d,a,6,0)+packet(d,a,6,2)+packet(d,a,6,4)
+    for i,(x,(name,sub)) in enumerate(zip(xs,nodes)):
+        b+=path(f'M{x} 76L{x+16} 92L{x} 108L{x-16} 92Z',a,1.5,f'style="fill:{t["bg"]}"')
+        b+=txt(x,96,i+1,t['fg'],11,600,'middle',True)
+        b+=txt(x,138,name,t['fg'],14,600,'middle')+txt(x,157,sub,t['muted'],11,500,'middle',True)
+    b+=txt(410,196,'validación  ·  estados  ·  excepciones  ·  reintentos' if es else 'validation  ·  status  ·  exceptions  ·  retries',t['muted'],12,500,'middle',True,'xml:space="preserve"')
     return b
 
-# ---------------------------------------------------------------- project cards
-import textwrap
-CARD_H=222
+# ---------------------------------------------------------------- project rows
+CARD_H=136
 PROJECTS=[
  dict(key='proj1',repo='Tienda_Tecnologia_Monolitica',color='blue',visual='monolith',
       title=('Tienda tecnológica con Flask y Jinja2','Tech store with Flask and Jinja2'),
@@ -185,81 +123,33 @@ PROJECTS=[
       chips=['HTML','CSS','JavaScript']),
 ]
 
-def _node(x,y,w,h,label,t,c,sub=None):
-    b=rect(x,y,w,h,mix(t['panel'],c,.14),c,8,'stroke-opacity=".7"')
-    if sub: return b+txt(x+w/2,y+h/2-1,label,t['fg'],12,700,'middle',True)+txt(x+w/2,y+h/2+13,sub,t['muted'],10,600,'middle',True)
-    return b+txt(x+w/2,y+h/2+4,label,t['fg'],12,700,'middle',True)
-
-def project_visual(kind,t,c,es,ox,oy,w,h):
-    b=rect(ox,oy,w,h,t['panel'],t['line'],12)
-    if kind=='monolith':
-        for i,lab in enumerate(['Jinja2 · templates','Flask · routes','SQLite · data']):
-            b+=_node(ox+24,oy+14+i*40,w-48,32,lab,t,c,None)
-        for i in range(2): b+=path(f'M{ox+w/2} {oy+46+i*40}V{oy+54+i*40}',c,2)
-    elif kind=='split':
-        b+=_node(ox+10,oy+36,66,46,'React',t,c,'UI')+_node(ox+w-76,oy+36,66,46,'Flask',t,t['blue'],'API')
-        req=f'M{ox+76} {oy+50}H{ox+w-76}';res=f'M{ox+w-76} {oy+70}H{ox+76}'
-        b+=path(req,t['line'],2)+path(res,t['line'],2,'stroke-dasharray="4 4"')+packet(req,t['blue'],2,0,3)+packet(res,t['green'],2,1,3)
-        b+=txt(ox+w/2,oy+44,'GET',t['blue'],10,700,'middle',True)+txt(ox+w/2,oy+86,'JSON',t['green'],10,700,'middle',True)
-        b+=txt(ox+w/2,oy+h-26,'models · controllers',t['muted'],10,600,'middle',True)+txt(ox+w/2,oy+h-12,'routes',t['muted'],10,600,'middle',True)
-    elif kind=='docker':
-        b+=rect(ox+10,oy+12,w-20,h-34,'none',t['blue'],10,'stroke-dasharray="5 4" stroke-opacity=".7"')
-        for i,lab in enumerate(['laravel','mysql','phpmyadmin']):
-            y=oy+22+i*30
-            b+=rect(ox+24,y,w-48,22,mix(t['panel'],c,.12),t['line'],6)+rect(ox+24,y,3,22,c,'none',1.5)+txt(ox+36,y+15,lab,t['fg'],11,600,'start',True)+pulse(ox+w-34,y+11,t['green'],3)
-        b+=txt(ox+w-16,oy+h-6,'docker-compose',t['blue'],10,700,'end',True)
-    elif kind=='token':
-        y=oy+h/2-8
-        xs=[ox+30,ox+w/2,ox+w-30]
-        for x,lab in zip(xs,['login','token','acceso' if es else 'access']):
-            b+=circle(x,y,22,mix(t['panel'],c,.16),f'stroke="{c}" stroke-width="1.5"')+txt(x,y+4,lab,t['fg'],10,700,'middle',True)
-        for a,bb in [(xs[0]+22,xs[1]-22),(xs[1]+22,xs[2]-22)]:
-            d=f'M{a} {y}H{bb}';b+=path(d,t['line'],2)+packet(d,c,1.8,0,3)
-        b+=txt(ox+w/2,oy+h-20,'eyJhbGciOi…',t['muted'],10,600,'middle',True)
-    else:
-        n=0
-        for r in range(2):
-            for k in range(7):
-                x=ox+9+k*28;y=oy+22+r*30
-                b+=f'<rect x="{x}" y="{y}" width="24" height="24" rx="6" fill="{mix(t["panel"],c,.18)}" stroke="{c}" stroke-opacity=".5"><animate attributeName="opacity" values=".35;1;.35" dur="3.2s" begin="{n*.22:.2f}s" repeatCount="indefinite"/></rect>'
-                n+=1
-        b+=txt(ox+w/2,oy+h-24,'14 mini apps' if not es else '14 mini apps',t['muted'],11,700,'middle',True)+txt(ox+w/2,oy+h-9,'HTML · CSS · JS',t['muted'],10,600,'middle',True)
-    return b
-
 def project_card(p,t,es):
-    c=t[p['color']];i=0 if es else 1
-    b=rect(1,1,8,CARD_H-2,c,'none',0)
-    b+=txt(30,44,p['title'][i],t['fg'],22,800)
-    x=30
-    if p['badge']:
-        g,wd=chip(x,58,p['badge'][i],t,c);b+=g;x+=wd+12
-    b+=txt(x,75,p['date'][i],t['muted'],12,600,mono=True)
-    for j,line in enumerate(textwrap.wrap(p['desc'][i],74)):
-        b+=txt(30,108+j*19,line,t['muted'],14,500)
-    x=30
-    for s in p['chips']:
-        g,wd=chip(x,162,s,t,c);b+=g;x+=wd+8
-    b+=txt(30,CARD_H-14,'↗ github.com/Andres3105/'+p['repo'],t['blue'],11,600,mono=True)
-    b+=project_visual(p['visual'],t,c,es,590,26,202,CARD_H-52)
+    i=0 if es else 1;a=t['accent']
+    b=txt(28,44,p['key'][-1].zfill(2),a,14,600,mono=True)+path('M72 24V112',t['line'])
+    b+=txt(92,44,p['title'][i],t['fg'],19,600)
+    for j,line in enumerate(textwrap.wrap(p['desc'][i],88)[:3]):
+        b+=txt(92,69+j*18,line,t['muted'],13,400)
+    b+=txt(92,122,'  /  '.join(p['chips']),a,11,500,mono=True,extra='xml:space="preserve"')
+    b+=txt(792,44,p['date'][i],t['muted'],11,500,'end',True)
+    b+=path('M774 122L788 108M776 108H788V120',a,1.5)
     return b
 
 # ---------------------------------------------------------------- footer
 def footer(t,es):
-    h=120
-    b=wave(78,8,205,W,t['blue'],.10,14,False,h)+wave(88,6,164,W,t['purple'],.12,10,True,h)+wave(98,5,410,W,t['pink'],.10,18,False,h)
-    b+=txt(410,44,'Gracias por visitar mi perfil' if es else 'Thanks for visiting my profile',t['fg'],22,750,'middle')
-    b+=txt(410,70,'@ANDRES3105  ·  BOGOTÁ, COLOMBIA',t['muted'],12,600,'middle',True,'letter-spacing="2"')
+    d='M28 30H792'
+    b=path(d,t['line'])+packet(d,t['accent'],7)
+    b+=txt(410,64,'Gracias por visitar mi perfil' if es else 'Thanks for visiting my profile',t['fg'],16,300,'middle')
+    b+=txt(410,86,'@ANDRES3105',t['muted'],11,500,'middle',True,'letter-spacing="4"')
     return b
 
 def generate():
     for lang in ['es','en']:
       es=lang=='es'
       for theme,t in THEMES.items():
-        save('header',theme,lang,312,'Andrés Bohórquez — Backend Developer',header(t,es),'glow')
-        save('terminal',theme,lang,286,'Terminal — professional profile, illustrative',terminal(t,es),'lines')
-        save('stack',theme,lang,346,'Technologies grouped by specialty',stack(t,es),'dots')
-        save('pipeline',theme,lang,392,'Conceptual electronic invoicing flow',pipeline(t,es),'grid')
+        save('header',theme,lang,260,'Andrés Bohórquez — Backend Developer',header(t,es))
+        save('stack',theme,lang,252,'Technologies grouped by specialty',stack(t,es))
+        save('pipeline',theme,lang,218,'Conceptual electronic invoicing flow',pipeline(t,es))
         for p in PROJECTS:
-            save(p['key'],theme,lang,CARD_H,p['title'][0 if es else 1],project_card(p,t,es),'dots')
-        save('footer',theme,lang,120,'Profile footer',footer(t,es),'plain')
+            save(p['key'],theme,lang,CARD_H,p['title'][0 if es else 1],project_card(p,t,es))
+        save('footer',theme,lang,106,'Profile footer',footer(t,es))
 if __name__=='__main__': generate()

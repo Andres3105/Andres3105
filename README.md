@@ -1,4 +1,4 @@
-<!-- Profile 2.0 · self-contained SVGs · scripts/build_readme.py -->
+<!-- Profile 3.0 · self-contained SVGs · scripts/build_readme.py -->
 
 <div align="center">
 
@@ -14,19 +14,15 @@
 
 </div>
 
-## 01 · Sobre mí
+### `01` &nbsp;Sobre mí
 
 Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en formación. Desarrollo soluciones backend con **C# y .NET**, integraciones con **APIs REST y RabbitMQ**, procedimientos almacenados en **SQL Server** y automatización de despliegues con **PowerShell**. También tengo experiencia en automatización de pruebas y gobierno de datos. Aprendo rápido, trabajo en equipo y comunico con claridad.
 
 > *La disciplina y la constancia superan al talento.*
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/terminal-es-light.svg">
-  <img width="100%" src="assets/terminal-es-dark.svg" alt="Terminal de perfil">
-</picture>
+<br>
 
-## 02 · Tecnologías
+### `02` &nbsp;Stack
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-es-dark.svg">
@@ -34,28 +30,25 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
   <img width="100%" src="assets/stack-es-dark.svg" alt="Tecnologías agrupadas">
 </picture>
 
-**Lenguajes:** C#, Java, JavaScript, HTML, CSS.
-**Frameworks:** .NET, Angular.
-**Bases de datos:** SQL Server, MySQL.
-**Integración:** APIs REST, RabbitMQ, PowerShell.
-**Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
-**Herramientas:** Git, GitHub, Visual Studio, Excel.
-**Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
-**Metodologías:** Scrum, casos de prueba, trazabilidad.
+<details>
+<summary>Ver el detalle</summary>
 
-## 03 · Facturación electrónica e integración
+- **Lenguajes:** C#, Java, JavaScript, HTML, CSS.
+- **Frameworks:** .NET, Angular.
+- **Bases de datos:** SQL Server, MySQL.
+- **Integración:** APIs REST, RabbitMQ, PowerShell.
+- **Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
+- **Herramientas:** Git, GitHub, Visual Studio, Excel.
+- **Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
+- **Metodologías:** Scrum, casos de prueba, trazabilidad.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-es-light.svg">
-  <img width="100%" src="assets/pipeline-es-dark.svg" alt="Diagrama conceptual de facturación electrónica">
-</picture>
+</details>
 
-Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requisitos de la **DIAN**, con mapeo de DTO y validación de XML y JSON. Los workers procesan de forma asíncrona, consultan estados, manejan excepciones y reintentan; los datos salen de procedimientos almacenados de SQL Server. El diagrama es una representación conceptual, no documentación interna de la empresa.
+<br>
 
-## 04 · Experiencia profesional
+### `03` &nbsp;Experiencia
 
-### Sistran Colombia S.A. · Analista Programador
+#### Sistran Colombia S.A. · Analista Programador
 **Abr 2026 — Nov 2026**
 
 - Participé en la adaptación del componente de facturación electrónica de SBS Seguros, integrando a Estupendo con C#, .NET Framework y .NET 8.
@@ -65,7 +58,18 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 `C#` · `.NET 8` · `RabbitMQ` · `SQL Server` · `PowerShell` · `UBL 2.1` · `Azure DevOps`
 
-### Sistran Colombia S.A. · Estudiante de Programación
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-es-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-es-light.svg">
+  <img width="100%" src="assets/pipeline-es-dark.svg" alt="Diagrama conceptual de facturación electrónica">
+</picture>
+
+Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requisitos de la **DIAN**, con mapeo de DTO y validación de XML y JSON. Los workers procesan de forma asíncrona, consultan estados, manejan excepciones y reintentan; los datos salen de procedimientos almacenados de SQL Server. El diagrama es una representación conceptual, no documentación interna de la empresa.
+
+<details>
+<summary>Experiencia anterior</summary>
+
+#### Sistran Colombia S.A. · Estudiante de Programación
 **Nov 2024 — Oct 2025**
 
 - Desarrollo con enfoque en APIs REST y automatizaciones en n8n; gestión de ramas, merges y pull requests en Git.
@@ -74,7 +78,7 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 `C#` · `Selenium` · `Azure DevOps` · `n8n` · `Git`
 
-### Banco Popular S.A. · Practicante Gobierno de Datos
+#### Banco Popular S.A. · Practicante Gobierno de Datos
 **Dic 2023 — Jun 2024**
 
 - Actualicé archivos de referencia y mantuve la calidad de datos según las reglas establecidas.
@@ -82,11 +86,13 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 `Calidad de datos` · `Gobierno de datos` · `Tableros` · `Excel`
 
-## 05 · Proyectos destacados
+</details>
+
+<br>
+
+### `04` &nbsp;Proyectos
 
 Una selección de mis repositorios públicos en GitHub. Cada tarjeta enlaza a su repositorio.
-
-### Una tienda, dos arquitecturas
 
 El mismo CRUD de productos construido dos veces: primero como app Flask con sus propias vistas y luego como frontend React separado de una API REST.
 
@@ -105,8 +111,6 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
   <img width="100%" src="assets/proj2-es-dark.svg" alt="Tienda tecnológica con React y Flask">
 </picture>
 </a>
-
-### Otros proyectos
 
 <a href="https://github.com/Andres3105/Api-Rest-Laravel-Docker">
 <picture>
@@ -131,9 +135,12 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
   <img width="100%" src="assets/proj5-es-dark.svg" alt="Catálogo de mini proyectos en JavaScript">
 </picture>
 </a>
+
 [Ver todos mis repositorios en GitHub](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
-## 06 · Actividad en GitHub
+<br>
+
+### `05` &nbsp;Actividad
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-es-dark.svg">
@@ -148,31 +155,16 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contributions-es-light.svg">
-  <img width="100%" src="assets/contributions-es-dark.svg" alt="Calendario de contribuciones">
-</picture>
-
-<details>
-<summary>Ver recorridos animados y mapa en relieve</summary>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/snake-es-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/snake-es-light.svg">
-  <img width="100%" src="assets/snake-es-dark.svg" alt="Recorrido animado">
+  <img width="100%" src="assets/snake-es-dark.svg" alt="Calendario de contribuciones animado">
 </picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/isometric-es-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/isometric-es-light.svg">
-  <img width="100%" src="assets/isometric-es-dark.svg" alt="Mapa en relieve">
-</picture>
-
-</details>
 
 *Datos generados con GitHub Actions. Las contribuciones reflejan los datos accesibles al token de la automatización; los lenguajes se calculan por bytes de código de repositorios públicos propios, excluyendo forks.*
 
-## 07 · Educación
+<br>
+
+### `06` &nbsp;Educación
 
 | Período | Institución | Título |
 |:---|:---|:---|
@@ -191,7 +183,9 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 </details>
 
-## 08 · Contacto
+<br>
+
+### `07` &nbsp;Contacto
 
 Disponible para nuevas oportunidades como desarrollador. Escríbeme o revisa mi código.
 

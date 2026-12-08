@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 REPOS={'proj1':'Tienda_Tecnologia_Monolitica','proj2':'Tienda_Tecnologia_Microservicios','proj3':'Api-Rest-Laravel-Docker','proj4':'Sistema-Generacion-Tokens-Acceso','proj5':'Proyectos-JS'}
@@ -15,36 +15,37 @@ def _pic(name,lang,alt):
   <img width="100%" src="assets/{name}-{lang}-dark.svg" alt="{alt}">
 </picture>'''
 
-ES='''## 01 · Sobre mí
+ES='''### `01` &nbsp;Sobre mí
 
 Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en formación. Desarrollo soluciones backend con **C# y .NET**, integraciones con **APIs REST y RabbitMQ**, procedimientos almacenados en **SQL Server** y automatización de despliegues con **PowerShell**. También tengo experiencia en automatización de pruebas y gobierno de datos. Aprendo rápido, trabajo en equipo y comunico con claridad.
 
 > *La disciplina y la constancia superan al talento.*
 
-{terminal}
+<br>
 
-## 02 · Tecnologías
+### `02` &nbsp;Stack
 
 {stack}
 
-**Lenguajes:** C#, Java, JavaScript, HTML, CSS.
-**Frameworks:** .NET, Angular.
-**Bases de datos:** SQL Server, MySQL.
-**Integración:** APIs REST, RabbitMQ, PowerShell.
-**Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
-**Herramientas:** Git, GitHub, Visual Studio, Excel.
-**Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
-**Metodologías:** Scrum, casos de prueba, trazabilidad.
+<details>
+<summary>Ver el detalle</summary>
 
-## 03 · Facturación electrónica e integración
+- **Lenguajes:** C#, Java, JavaScript, HTML, CSS.
+- **Frameworks:** .NET, Angular.
+- **Bases de datos:** SQL Server, MySQL.
+- **Integración:** APIs REST, RabbitMQ, PowerShell.
+- **Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
+- **Herramientas:** Git, GitHub, Visual Studio, Excel.
+- **Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
+- **Metodologías:** Scrum, casos de prueba, trazabilidad.
 
-{pipeline}
+</details>
 
-Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requisitos de la **DIAN**, con mapeo de DTO y validación de XML y JSON. Los workers procesan de forma asíncrona, consultan estados, manejan excepciones y reintentan; los datos salen de procedimientos almacenados de SQL Server. El diagrama es una representación conceptual, no documentación interna de la empresa.
+<br>
 
-## 04 · Experiencia profesional
+### `03` &nbsp;Experiencia
 
-### Sistran Colombia S.A. · Analista Programador
+#### Sistran Colombia S.A. · Analista Programador
 **Abr 2026 — Nov 2026**
 
 - Participé en la adaptación del componente de facturación electrónica de SBS Seguros, integrando a Estupendo con C#, .NET Framework y .NET 8.
@@ -54,7 +55,14 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 `C#` · `.NET 8` · `RabbitMQ` · `SQL Server` · `PowerShell` · `UBL 2.1` · `Azure DevOps`
 
-### Sistran Colombia S.A. · Estudiante de Programación
+{pipeline}
+
+Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requisitos de la **DIAN**, con mapeo de DTO y validación de XML y JSON. Los workers procesan de forma asíncrona, consultan estados, manejan excepciones y reintentan; los datos salen de procedimientos almacenados de SQL Server. El diagrama es una representación conceptual, no documentación interna de la empresa.
+
+<details>
+<summary>Experiencia anterior</summary>
+
+#### Sistran Colombia S.A. · Estudiante de Programación
 **Nov 2024 — Oct 2025**
 
 - Desarrollo con enfoque en APIs REST y automatizaciones en n8n; gestión de ramas, merges y pull requests en Git.
@@ -63,7 +71,7 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 `C#` · `Selenium` · `Azure DevOps` · `n8n` · `Git`
 
-### Banco Popular S.A. · Practicante Gobierno de Datos
+#### Banco Popular S.A. · Practicante Gobierno de Datos
 **Dic 2023 — Jun 2024**
 
 - Actualicé archivos de referencia y mantuve la calidad de datos según las reglas establecidas.
@@ -71,11 +79,13 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 `Calidad de datos` · `Gobierno de datos` · `Tableros` · `Excel`
 
-## 05 · Proyectos destacados
+</details>
+
+<br>
+
+### `04` &nbsp;Proyectos
 
 Una selección de mis repositorios públicos en GitHub. Cada tarjeta enlaza a su repositorio.
-
-### Una tienda, dos arquitecturas
 
 El mismo CRUD de productos construido dos veces: primero como app Flask con sus propias vistas y luego como frontend React separado de una API REST.
 
@@ -83,35 +93,29 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 {proj2}
 
-### Otros proyectos
-
 {proj3}
 
 {proj4}
 
 {proj5}
+
 [Ver todos mis repositorios en GitHub](https://github.com/Andres3105?tab=repositories) · [Ver mi portafolio](https://andres3105.github.io/)
 
-## 06 · Actividad en GitHub
+<br>
+
+### `05` &nbsp;Actividad
 
 {overview}
 
 {languages}
 
-{contributions}
-
-<details>
-<summary>Ver recorridos animados y mapa en relieve</summary>
-
 {snake}
-
-{isometric}
-
-</details>
 
 *Datos generados con GitHub Actions. Las contribuciones reflejan los datos accesibles al token de la automatización; los lenguajes se calculan por bytes de código de repositorios públicos propios, excluyendo forks.*
 
-## 07 · Educación
+<br>
+
+### `06` &nbsp;Educación
 
 | Período | Institución | Título |
 |:---|:---|:---|
@@ -130,42 +134,45 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 </details>
 
-## 08 · Contacto
+<br>
+
+### `07` &nbsp;Contacto
 
 Disponible para nuevas oportunidades como desarrollador. Escríbeme o revisa mi código.
 
 [Correo](mailto:andresbohorquezc05@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andresbohorquez5) · [GitHub](https://github.com/Andres3105) · [Hoja de vida](https://andres3105.github.io/cv/CV_Andres_Bohorquez_Es.pdf)
 '''
-EN='''## 01 · About me
+EN='''### `01` &nbsp;About
 
 Software Analysis and Development Technologist and Systems Engineering student. I develop backend solutions with **C# and .NET**, integrations using **REST APIs and RabbitMQ**, **SQL Server** stored procedures and deployment automation using **PowerShell**. I also have experience in test automation and data governance. I learn quickly, work collaboratively and communicate clearly.
 
 > *Discipline and consistency surpass talent.*
 
-{terminal}
+<br>
 
-## 02 · Technologies
+### `02` &nbsp;Stack
 
 {stack}
 
-**Languages:** C#, Java, JavaScript, HTML, CSS.
-**Frameworks:** .NET, Angular.
-**Databases:** SQL Server, MySQL.
-**Integration:** REST APIs, RabbitMQ, PowerShell.
-**Testing and automation:** Selenium WebDriver, Azure DevOps, n8n.
-**Tools:** Git, GitHub, Visual Studio, Excel.
-**Personal projects:** Python (Flask), PHP (Laravel), React, Docker.
-**Methodologies:** Scrum, test cases, traceability.
+<details>
+<summary>See details</summary>
 
-## 03 · Electronic invoicing and integration
+- **Languages:** C#, Java, JavaScript, HTML, CSS.
+- **Frameworks:** .NET, Angular.
+- **Databases:** SQL Server, MySQL.
+- **Integration:** REST APIs, RabbitMQ, PowerShell.
+- **Testing and automation:** Selenium WebDriver, Azure DevOps, n8n.
+- **Tools:** Git, GitHub, Visual Studio, Excel.
+- **Personal projects:** Python (Flask), PHP (Laravel), React, Docker.
+- **Methodologies:** Scrum, test cases, traceability.
 
-{pipeline}
+</details>
 
-I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DIAN** requirements, including DTO mapping and XML and JSON validation. Workers process asynchronously, query statuses, handle exceptions and retry; data comes from SQL Server stored procedures. This is a conceptual diagram, not internal company documentation.
+<br>
 
-## 04 · Professional experience
+### `03` &nbsp;Experience
 
-### Sistran Colombia S.A. · Programmer Analyst
+#### Sistran Colombia S.A. · Programmer Analyst
 **Apr 2026 — Nov 2026**
 
 - Helped adapt SBS Seguros' electronic invoicing component, integrating Estupendo with C#, .NET Framework and .NET 8.
@@ -175,7 +182,14 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 `C#` · `.NET 8` · `RabbitMQ` · `SQL Server` · `PowerShell` · `UBL 2.1` · `Azure DevOps`
 
-### Sistran Colombia S.A. · Programming Student
+{pipeline}
+
+I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DIAN** requirements, including DTO mapping and XML and JSON validation. Workers process asynchronously, query statuses, handle exceptions and retry; data comes from SQL Server stored procedures. This is a conceptual diagram, not internal company documentation.
+
+<details>
+<summary>Earlier experience</summary>
+
+#### Sistran Colombia S.A. · Programming Student
 **Nov 2024 — Oct 2025**
 
 - Developed software focused on REST APIs and n8n automation; managed Git branches, merges and pull requests.
@@ -184,7 +198,7 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 `C#` · `Selenium` · `Azure DevOps` · `n8n` · `Git`
 
-### Banco Popular S.A. · Data Governance Intern
+#### Banco Popular S.A. · Data Governance Intern
 **Dec 2023 — Jun 2024**
 
 - Updated reference data files and maintained data quality according to established rules.
@@ -192,11 +206,13 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 `Data quality` · `Data governance` · `Dashboards` · `Excel`
 
-## 05 · Featured projects
+</details>
+
+<br>
+
+### `04` &nbsp;Projects
 
 A selection of my public GitHub repositories. Each card links to its repository.
-
-### One store, two architectures
 
 The same product CRUD built twice: first as a Flask app with its own views, then as a React frontend separated from a REST API.
 
@@ -204,35 +220,29 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 
 {proj2}
 
-### Other projects
-
 {proj3}
 
 {proj4}
 
 {proj5}
+
 [See all my repositories on GitHub](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
 
-## 06 · GitHub activity
+<br>
+
+### `05` &nbsp;Activity
 
 {overview}
 
 {languages}
 
-{contributions}
-
-<details>
-<summary>Animated contribution trail and relief map</summary>
-
 {snake}
-
-{isometric}
-
-</details>
 
 *Generated by GitHub Actions. Contributions reflect data accessible to the automation token; languages are calculated from code bytes in owned public repositories, excluding forks.*
 
-## 07 · Education
+<br>
+
+### `06` &nbsp;Education
 
 | Period | Institution | Qualification |
 |:---|:---|:---|
@@ -251,7 +261,9 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 
 </details>
 
-## 08 · Contact
+<br>
+
+### `07` &nbsp;Contact
 
 Available for new developer opportunities. Get in touch or take a look at my code.
 
@@ -259,11 +271,11 @@ Available for new developer opportunities. Get in touch or take a look at my cod
 '''
 for lang,body in [('es',ES),('en',EN)]:
     es=lang=='es'
-    names=['terminal','stack','pipeline','proj1','proj2','proj3','proj4','proj5','overview','languages','contributions','snake','isometric']
-    alts=['Terminal de perfil','Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Tienda tecnológica con Flask y Jinja2 (monolito)','Tienda tecnológica con React y Flask','API REST con Laravel y Docker','Sistema de acceso con tokens','Catálogo de mini proyectos en JavaScript','Estadísticas de GitHub','Lenguajes de repositorios','Calendario de contribuciones','Recorrido animado','Mapa en relieve'] if es else ['Profile terminal','Technology groups','Conceptual invoicing flow','Tech store with Flask and Jinja2 (monolith)','Tech store with React and Flask','REST API with Laravel and Docker','Token-based access system','JavaScript mini projects catalog','GitHub statistics','Repository languages','Contribution calendar','Animated contribution trail','Contribution relief']
+    names=['stack','pipeline','proj1','proj2','proj3','proj4','proj5','overview','languages','snake']
+    alts=['Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Tienda tecnológica con Flask y Jinja2 (monolito)','Tienda tecnológica con React y Flask','API REST con Laravel y Docker','Sistema de acceso con tokens','Catálogo de mini proyectos en JavaScript','Estadísticas de GitHub','Lenguajes de repositorios','Calendario de contribuciones animado'] if es else ['Technology groups','Conceptual invoicing flow','Tech store with Flask and Jinja2 (monolith)','Tech store with React and Flask','REST API with Laravel and Docker','Token-based access system','JavaScript mini projects catalog','GitHub statistics','Repository languages','Animated contribution trail']
     cards={name:pic(name,lang,alt) for name,alt in zip(names,alts)}
     header=pic('header',lang,'Andrés Bohórquez · Backend Developer')
     nav='**Español** · [English](README.en.md)' if es else '[Español](README.md) · **English**'
     links='[Portafolio](https://andres3105.github.io/) · [GitHub](https://github.com/Andres3105) · Bogotá, Colombia' if es else '[Portfolio](https://andres3105.github.io/) · [GitHub](https://github.com/Andres3105) · Bogotá, Colombia'
-    out=f'<!-- Profile 2.0 · self-contained SVGs · scripts/build_readme.py -->\n\n<div align="center">\n\n{header}\n\n{nav}\n\n{links}\n\n</div>\n\n'+body.format(**cards)+'\n---\n\n'+pic('footer',lang,'Gracias por visitar mi perfil' if es else 'Thanks for visiting my profile')+'\n'
+    out=f'<!-- Profile 3.0 · self-contained SVGs · scripts/build_readme.py -->\n\n<div align="center">\n\n{header}\n\n{nav}\n\n{links}\n\n</div>\n\n'+body.format(**cards)+'\n---\n\n'+pic('footer',lang,'Gracias por visitar mi perfil' if es else 'Thanks for visiting my profile')+'\n'
     (ROOT/('README.md' if es else 'README.en.md')).write_text(out,encoding='utf-8')

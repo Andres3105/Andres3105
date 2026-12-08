@@ -1,4 +1,4 @@
-<!-- Profile 3.0 · self-contained SVGs · scripts/build_readme.py -->
+<!-- Profile 5.0 · self-contained SVGs · scripts/build_readme.py -->
 
 <div align="center">
 
@@ -8,13 +8,18 @@
   <img width="100%" src="assets/header-en-dark.svg" alt="Andrés Bohórquez · Backend Developer">
 </picture>
 
+<a href="#stack"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav1-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav1-en-light.svg"><img width="23%" src="assets/nav1-en-dark.svg" alt="Stack"></picture></a>
+<a href="#experiencia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav2-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav2-en-light.svg"><img width="23%" src="assets/nav2-en-dark.svg" alt="Experience"></picture></a>
+<a href="#proyectos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav3-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav3-en-light.svg"><img width="23%" src="assets/nav3-en-dark.svg" alt="Projects"></picture></a>
+<a href="#contacto"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav4-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav4-en-light.svg"><img width="23%" src="assets/nav4-en-dark.svg" alt="Contact"></picture></a>
+
 [Español](README.md) · **English**
 
 [Portfolio](https://andres3105.github.io/) · [GitHub](https://github.com/Andres3105) · Bogotá, Colombia
 
 </div>
 
-### `01` &nbsp;About
+### About
 
 Software Analysis and Development Technologist and Systems Engineering student. I develop backend solutions with **C# and .NET**, integrations using **REST APIs and RabbitMQ**, **SQL Server** stored procedures and deployment automation using **PowerShell**. I also have experience in test automation and data governance. I learn quickly, work collaboratively and communicate clearly.
 
@@ -22,7 +27,9 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 
 <br>
 
-### `02` &nbsp;Stack
+<a name="stack"></a>
+
+### Stack
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-en-dark.svg">
@@ -46,7 +53,9 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 
 <br>
 
-### `03` &nbsp;Experience
+<a name="experiencia"></a>
+
+### Experience
 
 #### Sistran Colombia S.A. · Programmer Analyst
 **Apr 2026 — Nov 2026**
@@ -90,7 +99,9 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 <br>
 
-### `04` &nbsp;Projects
+<a name="proyectos"></a>
+
+### Projects
 
 A selection of my public GitHub repositories. Each card links to its repository.
 
@@ -104,6 +115,16 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 </picture>
 </a>
 
+<details>
+<summary>How does it work?</summary>
+
+1. The browser requests `/productos` from the Flask app.
+2. `ProductoDAO` queries SQLite and builds `ProductoDTO` objects.
+3. Jinja2 renders the HTML on the server and returns it.
+4. Create, edit and delete use routes in the same app.
+
+</details>
+
 <a href="https://github.com/Andres3105/Tienda_Tecnologia_Microservicios">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/proj2-en-dark.svg">
@@ -111,6 +132,16 @@ The same product CRUD built twice: first as a Flask app with its own views, then
   <img width="100%" src="assets/proj2-en-dark.svg" alt="Tech store with React and Flask">
 </picture>
 </a>
+
+<details>
+<summary>How does it work?</summary>
+
+1. React (axios) calls the Flask API on port 5000.
+2. Routes delegate to the controller, which uses the SQLAlchemy model.
+3. The API responds with JSON.
+4. React renders the product cards.
+
+</details>
 
 <a href="https://github.com/Andres3105/Api-Rest-Laravel-Docker">
 <picture>
@@ -120,6 +151,16 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 </picture>
 </a>
 
+<details>
+<summary>How does it work?</summary>
+
+1. Docker Compose starts three services: app, MySQL and phpMyAdmin.
+2. The Laravel app (Apache) exposes `/api/v1/products` on port 8080.
+3. `ProductController` uses Eloquent against MySQL and responds with JSON.
+4. phpMyAdmin (port 8081) lets you inspect the database.
+
+</details>
+
 <a href="https://github.com/Andres3105/Sistema-Generacion-Tokens-Acceso">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/proj4-en-dark.svg">
@@ -127,6 +168,16 @@ The same product CRUD built twice: first as a Flask app with its own views, then
   <img width="100%" src="assets/proj4-en-dark.svg" alt="Token-based access system">
 </picture>
 </a>
+
+<details>
+<summary>How does it work?</summary>
+
+1. To recover the password, email, name and address are verified.
+2. A 10-character token is generated and stored in `localStorage`.
+3. The user enters email and token.
+4. A new password is set and the token is deleted.
+
+</details>
 
 <a href="https://github.com/Andres3105/Proyectos-JS">
 <picture>
@@ -136,11 +187,20 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 </picture>
 </a>
 
+<details>
+<summary>How does it work?</summary>
+
+1. Each mini app lives in its own folder.
+2. Each has its own `index.html`, stylesheet and script.
+3. No frameworks: they open directly in the browser.
+
+</details>
+
 [See all my repositories on GitHub](https://github.com/Andres3105?tab=repositories) · [Visit my portfolio](https://andres3105.github.io/)
 
 <br>
 
-### `05` &nbsp;Education
+### Education
 
 | Period | Institution | Qualification |
 |:---|:---|:---|
@@ -161,7 +221,9 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 
 <br>
 
-### `06` &nbsp;Contact
+<a name="contacto"></a>
+
+### Contact
 
 Available for new developer opportunities. Get in touch or take a look at my code.
 

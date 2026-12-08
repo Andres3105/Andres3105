@@ -15,7 +15,25 @@ def _pic(name,lang,alt):
   <img width="100%" src="assets/{name}-{lang}-dark.svg" alt="{alt}">
 </picture>'''
 
-ES='''### `01` &nbsp;Sobre mí
+HOW={
+ 'proj1':(['El navegador pide `/productos` a la app Flask.','`ProductoDAO` consulta SQLite y arma objetos `ProductoDTO`.','Jinja2 genera el HTML en el servidor y lo devuelve.','Crear, editar y eliminar usan rutas de la misma app.'],
+          ['The browser requests `/productos` from the Flask app.','`ProductoDAO` queries SQLite and builds `ProductoDTO` objects.','Jinja2 renders the HTML on the server and returns it.','Create, edit and delete use routes in the same app.']),
+ 'proj2':(['React (axios) llama a la API Flask en el puerto 5000.','Las rutas delegan en el controlador, que usa el modelo SQLAlchemy.','La API responde en JSON.','React dibuja las tarjetas de producto.'],
+          ['React (axios) calls the Flask API on port 5000.','Routes delegate to the controller, which uses the SQLAlchemy model.','The API responds with JSON.','React renders the product cards.']),
+ 'proj3':(['Docker Compose levanta tres servicios: app, MySQL y phpMyAdmin.','La app Laravel (Apache) expone `/api/v1/products` en el puerto 8080.','`ProductController` usa Eloquent contra MySQL y responde en JSON.','phpMyAdmin (puerto 8081) permite revisar la base de datos.'],
+          ['Docker Compose starts three services: app, MySQL and phpMyAdmin.','The Laravel app (Apache) exposes `/api/v1/products` on port 8080.','`ProductController` uses Eloquent against MySQL and responds with JSON.','phpMyAdmin (port 8081) lets you inspect the database.']),
+ 'proj4':(['Para recuperar la clave se verifican correo, nombre y dirección.','Se genera un token de 10 caracteres y se guarda en `localStorage`.','El usuario ingresa correo y token.','Define la nueva contraseña y el token se elimina.'],
+          ['To recover the password, email, name and address are verified.','A 10-character token is generated and stored in `localStorage`.','The user enters email and token.','A new password is set and the token is deleted.']),
+ 'proj5':(['Cada mini app vive en su propia carpeta.','Cada una tiene su `index.html`, hoja de estilos y script.','No usan frameworks: se abren directo en el navegador.'],
+          ['Each mini app lives in its own folder.','Each has its own `index.html`, stylesheet and script.','No frameworks: they open directly in the browser.']),
+}
+def how(name,es):
+    steps='\n'.join(f'{i}. {s}' for i,s in enumerate(HOW[name][0 if es else 1],1))
+    return f'<details>\n<summary>{"¿Cómo funciona?" if es else "How does it work?"}</summary>\n\n{steps}\n\n</details>'
+def button(i,anchor,lang,alt):
+    n=f'nav{i}'
+    return f'<a href="#{anchor}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/{n}-{lang}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/{n}-{lang}-light.svg"><img width="23%" src="assets/{n}-{lang}-dark.svg" alt="{alt}"></picture></a>'
+ES='''### Sobre mí
 
 Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en formación. Desarrollo soluciones backend con **C# y .NET**, integraciones con **APIs REST y RabbitMQ**, procedimientos almacenados en **SQL Server** y automatización de despliegues con **PowerShell**. También tengo experiencia en automatización de pruebas y gobierno de datos. Aprendo rápido, trabajo en equipo y comunico con claridad.
 
@@ -23,7 +41,9 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
 
 <br>
 
-### `02` &nbsp;Stack
+<a name="stack"></a>
+
+### Stack
 
 {stack}
 
@@ -43,7 +63,9 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
 
 <br>
 
-### `03` &nbsp;Experiencia
+<a name="experiencia"></a>
+
+### Experiencia
 
 #### Sistran Colombia S.A. · Analista Programador
 **Abr 2026 — Nov 2026**
@@ -83,7 +105,9 @@ Construí desde cero el XML de factura electrónica bajo **UBL 2.1** y los requi
 
 <br>
 
-### `04` &nbsp;Proyectos
+<a name="proyectos"></a>
+
+### Proyectos
 
 Una selección de mis repositorios públicos en GitHub. Cada tarjeta enlaza a su repositorio.
 
@@ -103,7 +127,7 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 <br>
 
-### `05` &nbsp;Educación
+### Educación
 
 | Período | Institución | Título |
 |:---|:---|:---|
@@ -124,13 +148,15 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 
 <br>
 
-### `06` &nbsp;Contacto
+<a name="contacto"></a>
+
+### Contacto
 
 Disponible para nuevas oportunidades como desarrollador. Escríbeme o revisa mi código.
 
 [Correo](mailto:andresbohorquezc05@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andresbohorquez5) · [GitHub](https://github.com/Andres3105) · [Hoja de vida](https://andres3105.github.io/cv/CV_Andres_Bohorquez_Es.pdf)
 '''
-EN='''### `01` &nbsp;About
+EN='''### About
 
 Software Analysis and Development Technologist and Systems Engineering student. I develop backend solutions with **C# and .NET**, integrations using **REST APIs and RabbitMQ**, **SQL Server** stored procedures and deployment automation using **PowerShell**. I also have experience in test automation and data governance. I learn quickly, work collaboratively and communicate clearly.
 
@@ -138,7 +164,9 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 
 <br>
 
-### `02` &nbsp;Stack
+<a name="stack"></a>
+
+### Stack
 
 {stack}
 
@@ -158,7 +186,9 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 
 <br>
 
-### `03` &nbsp;Experience
+<a name="experiencia"></a>
+
+### Experience
 
 #### Sistran Colombia S.A. · Programmer Analyst
 **Apr 2026 — Nov 2026**
@@ -198,7 +228,9 @@ I built electronic invoice XML from scratch under **UBL 2.1** and Colombian **DI
 
 <br>
 
-### `04` &nbsp;Projects
+<a name="proyectos"></a>
+
+### Projects
 
 A selection of my public GitHub repositories. Each card links to its repository.
 
@@ -218,7 +250,7 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 
 <br>
 
-### `05` &nbsp;Education
+### Education
 
 | Period | Institution | Qualification |
 |:---|:---|:---|
@@ -239,7 +271,9 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 
 <br>
 
-### `06` &nbsp;Contact
+<a name="contacto"></a>
+
+### Contact
 
 Available for new developer opportunities. Get in touch or take a look at my code.
 
@@ -250,8 +284,11 @@ for lang,body in [('es',ES),('en',EN)]:
     names=['stack','pipeline','proj1','proj2','proj3','proj4','proj5']
     alts=['Tecnologías agrupadas','Diagrama conceptual de facturación electrónica','Tienda tecnológica con Flask y Jinja2 (monolito)','Tienda tecnológica con React y Flask','API REST con Laravel y Docker','Sistema de acceso con tokens','Catálogo de mini proyectos en JavaScript'] if es else ['Technology groups','Conceptual invoicing flow','Tech store with Flask and Jinja2 (monolith)','Tech store with React and Flask','REST API with Laravel and Docker','Token-based access system','JavaScript mini projects catalog']
     cards={name:pic(name,lang,alt) for name,alt in zip(names,alts)}
+    for k in HOW: cards[k]+='\n\n'+how(k,es)
+    labels=['Stack','Experiencia','Proyectos','Contacto'] if es else ['Stack','Experience','Projects','Contact']
+    menu='\n'.join(button(i,a,lang,l) for i,(a,l) in enumerate(zip(['stack','experiencia','proyectos','contacto'],labels),1))
     header=pic('header',lang,'Andrés Bohórquez · Backend Developer')
     nav='**Español** · [English](README.en.md)' if es else '[Español](README.md) · **English**'
     links='[Portafolio](https://andres3105.github.io/) · [GitHub](https://github.com/Andres3105) · Bogotá, Colombia' if es else '[Portfolio](https://andres3105.github.io/) · [GitHub](https://github.com/Andres3105) · Bogotá, Colombia'
-    out=f'<!-- Profile 3.0 · self-contained SVGs · scripts/build_readme.py -->\n\n<div align="center">\n\n{header}\n\n{nav}\n\n{links}\n\n</div>\n\n'+body.format(**cards)+'\n---\n\n'+pic('footer',lang,'Gracias por visitar mi perfil' if es else 'Thanks for visiting my profile')+'\n'
+    out=f'<!-- Profile 5.0 · self-contained SVGs · scripts/build_readme.py -->\n\n<div align="center">\n\n{header}\n\n{menu}\n\n{nav}\n\n{links}\n\n</div>\n\n'+body.format(**cards)+'\n---\n\n'+pic('footer',lang,'Gracias por visitar mi perfil' if es else 'Thanks for visiting my profile')+'\n'
     (ROOT/('README.md' if es else 'README.en.md')).write_text(out,encoding='utf-8')

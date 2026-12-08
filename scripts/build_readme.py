@@ -18,10 +18,10 @@ def _pic(name,lang,alt):
 HOW={
  'proj1':(['El navegador pide `/productos` a la app Flask.','`ProductoDAO` consulta SQLite y arma objetos `ProductoDTO`.','Jinja2 genera el HTML en el servidor y lo devuelve.','Crear, editar y eliminar usan rutas de la misma app.'],
           ['The browser requests `/productos` from the Flask app.','`ProductoDAO` queries SQLite and builds `ProductoDTO` objects.','Jinja2 renders the HTML on the server and returns it.','Create, edit and delete use routes in the same app.']),
- 'proj2':(['React (axios) llama a la API Flask en el puerto 5000.','Las rutas delegan en el controlador, que usa el modelo SQLAlchemy.','La API responde en JSON.','React dibuja las tarjetas de producto.'],
-          ['React (axios) calls the Flask API on port 5000.','Routes delegate to the controller, which uses the SQLAlchemy model.','The API responds with JSON.','React renders the product cards.']),
- 'proj3':(['Docker Compose levanta tres servicios: app, MySQL y phpMyAdmin.','La app Laravel (Apache) expone `/api/v1/products` en el puerto 8080.','`ProductController` usa Eloquent contra MySQL y responde en JSON.','phpMyAdmin (puerto 8081) permite revisar la base de datos.'],
-          ['Docker Compose starts three services: app, MySQL and phpMyAdmin.','The Laravel app (Apache) exposes `/api/v1/products` on port 8080.','`ProductController` uses Eloquent against MySQL and responds with JSON.','phpMyAdmin (port 8081) lets you inspect the database.']),
+ 'proj2':(['React (axios) llama a la API Flask.','Las rutas delegan en el controlador, que usa el modelo SQLAlchemy.','La API responde en JSON.','React dibuja las tarjetas de producto.'],
+          ['React (axios) calls the Flask API.','Routes delegate to the controller, which uses the SQLAlchemy model.','The API responds with JSON.','React renders the product cards.']),
+ 'proj3':(['Docker Compose levanta tres servicios: app, MySQL y phpMyAdmin.','La app Laravel (Apache) expone `/api/v1/products`.','`ProductController` usa Eloquent contra MySQL y responde en JSON.','phpMyAdmin permite revisar la base de datos.'],
+          ['Docker Compose starts three services: app, MySQL and phpMyAdmin.','The Laravel app (Apache) exposes `/api/v1/products`.','`ProductController` uses Eloquent against MySQL and responds with JSON.','phpMyAdmin lets you inspect the database.']),
  'proj4':(['Para recuperar la clave se verifican correo, nombre y dirección.','Se genera un token de 10 caracteres y se guarda en `localStorage`.','El usuario ingresa correo y token.','Define la nueva contraseña y el token se elimina.'],
           ['To recover the password, email, name and address are verified.','A 10-character token is generated and stored in `localStorage`.','The user enters email and token.','A new password is set and the token is deleted.']),
  'proj5':(['Cada mini app vive en su propia carpeta.','Cada una tiene su `index.html`, hoja de estilos y script.','No usan frameworks: se abren directo en el navegador.'],
@@ -51,12 +51,12 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
 <summary>Ver el detalle</summary>
 
 - **Lenguajes:** C#, Java, JavaScript, HTML, CSS.
-- **Frameworks:** .NET, Angular.
+- **Frameworks:** .NET.
 - **Bases de datos:** SQL Server, MySQL.
-- **Integración:** APIs REST, RabbitMQ, PowerShell.
+- **Integración:** APIs REST, RabbitMQ.
 - **Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
 - **Herramientas:** Git, GitHub, Visual Studio, Excel.
-- **Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
+- **Proyectos personales:** Python (Flask), Laravel, React, Docker.
 - **Metodologías:** Scrum, casos de prueba, trazabilidad.
 
 </details>
@@ -174,12 +174,12 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 <summary>See details</summary>
 
 - **Languages:** C#, Java, JavaScript, HTML, CSS.
-- **Frameworks:** .NET, Angular.
+- **Frameworks:** .NET.
 - **Databases:** SQL Server, MySQL.
-- **Integration:** REST APIs, RabbitMQ, PowerShell.
+- **Integration:** REST APIs, RabbitMQ.
 - **Testing and automation:** Selenium WebDriver, Azure DevOps, n8n.
 - **Tools:** Git, GitHub, Visual Studio, Excel.
-- **Personal projects:** Python (Flask), PHP (Laravel), React, Docker.
+- **Personal projects:** Python (Flask), Laravel, React, Docker.
 - **Methodologies:** Scrum, test cases, traceability.
 
 </details>

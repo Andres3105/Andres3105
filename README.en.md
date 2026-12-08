@@ -41,12 +41,12 @@ Software Analysis and Development Technologist and Systems Engineering student. 
 <summary>See details</summary>
 
 - **Languages:** C#, Java, JavaScript, HTML, CSS.
-- **Frameworks:** .NET, Angular.
+- **Frameworks:** .NET.
 - **Databases:** SQL Server, MySQL.
-- **Integration:** REST APIs, RabbitMQ, PowerShell.
+- **Integration:** REST APIs, RabbitMQ.
 - **Testing and automation:** Selenium WebDriver, Azure DevOps, n8n.
 - **Tools:** Git, GitHub, Visual Studio, Excel.
-- **Personal projects:** Python (Flask), PHP (Laravel), React, Docker.
+- **Personal projects:** Python (Flask), Laravel, React, Docker.
 - **Methodologies:** Scrum, test cases, traceability.
 
 </details>
@@ -136,7 +136,7 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 <details>
 <summary>How does it work?</summary>
 
-1. React (axios) calls the Flask API on port 5000.
+1. React (axios) calls the Flask API.
 2. Routes delegate to the controller, which uses the SQLAlchemy model.
 3. The API responds with JSON.
 4. React renders the product cards.
@@ -155,9 +155,9 @@ The same product CRUD built twice: first as a Flask app with its own views, then
 <summary>How does it work?</summary>
 
 1. Docker Compose starts three services: app, MySQL and phpMyAdmin.
-2. The Laravel app (Apache) exposes `/api/v1/products` on port 8080.
+2. The Laravel app (Apache) exposes `/api/v1/products`.
 3. `ProductController` uses Eloquent against MySQL and responds with JSON.
-4. phpMyAdmin (port 8081) lets you inspect the database.
+4. phpMyAdmin lets you inspect the database.
 
 </details>
 

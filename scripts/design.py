@@ -52,7 +52,7 @@ def chip(x,y,name,t,size=12,h=26):
     return b,w
 
 def svg(h,t,title,body,defs=''):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title><defs>{defs}</defs><style>.motion{{pointer-events:none}} .rise{{animation:rise .7s ease-out both}} .blink{{animation:blink 1.2s step-end infinite}} @keyframes rise{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}} @keyframes blink{{50%{{opacity:0}}}} @media(prefers-reduced-motion:reduce){{.motion{{display:none!important}} .rise,.blink{{animation:none!important}}}}</style>{rect(1,1,818,h-2,t['bg'],t['line'],16)}{body}</svg>'''
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title><defs>{defs}</defs><style>.motion{{pointer-events:none}} .rise{{animation:rise .7s ease-out both}} .blink{{animation:blink 1.2s step-end infinite}} .dash{{animation:dash 1.2s linear infinite}} @keyframes dash{{to{{stroke-dashoffset:-16}}}} @keyframes rise{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}} @keyframes blink{{50%{{opacity:0}}}} @media(prefers-reduced-motion:reduce){{.motion{{display:none!important}} .rise,.blink,.dash{{animation:none!important}}}}</style>{rect(1,1,818,h-2,t['bg'],t['line'],16)}{body}</svg>'''
 def save(name,theme,lang,h,title,body,defs=''):
     p=ASSETS/f'{name}-{lang}-{theme}.svg'; p.parent.mkdir(exist_ok=True); p.write_text(svg(h,THEMES[theme],title,body,defs),encoding='utf-8')
 
@@ -72,13 +72,13 @@ def header(t,es):
 # ---------------------------------------------------------------- stack
 def stack(t,es):
     b=label(t,'Stack')
-    groups=[('Backend','blue',['C#','.NET','Java','Python · Flask','PHP · Laravel']),
+    groups=[('Backend','blue',['C#','.NET','Java','Python · Flask']),
             ('Datos' if es else 'Data','purple',['SQL Server','MySQL','RabbitMQ','APIs REST' if es else 'REST APIs']),
-            ('DevOps','green',['PowerShell','Azure DevOps','Git','Docker','n8n']),
-            ('Web · QA','orange',['Angular','React','JavaScript','HTML · CSS','Selenium'])]
+            ('DevOps','green',['Azure DevOps','Git','Docker','n8n']),
+            ('Web · QA','orange',['React','JavaScript','HTML · CSS','Selenium'])]
     for i,(name,color,items) in enumerate(groups):
         x=28+i*194
-        g=rect(x,56,182,196,t['card'],'none',14)+txt(x+18,86,name,t[color],15,700)+path(f'M{x+18} 100H{x+164}',t['line'])
+        g=rect(x,56,182,172,t['card'],'none',14)+txt(x+18,86,name,t[color],15,700)+path(f'M{x+18} 100H{x+164}',t['line'])
         for j,item in enumerate(items):
             y=124+j*27
             g+=circle(x+23,y-5,5,TECH[item])+txt(x+38,y,item,t['fg'],14,500)
@@ -88,16 +88,30 @@ def stack(t,es):
 # ---------------------------------------------------------------- pipeline
 def pipeline(t,es):
     b=label(t,'Facturación electrónica' if es else 'Electronic invoicing','Esquema conceptual' if es else 'Conceptual flow')
-    nodes=[('SQL Server','Procedures','#d9453d'),('DTO','Mapeo' if es else 'Mapping','#8b5cf6'),('UBL 2.1','XML / JSON','#12a594'),
-           ('RabbitMQ','Queue','#ff6600'),('.NET Worker','Async','#6a45e0'),('Estupendo','REST API','#2496ed')]
-    xs=[80+i*132 for i in range(6)]
-    d=f'M{xs[0]} 92H{xs[-1]}'
-    b+=path(d,t['line'],2)+packet(d,t['blue'],6,0)+packet(d,t['blue'],6,3)
-    for i,(x,(name,sub,c)) in enumerate(zip(xs,nodes)):
-        b+=circle(x,92,19,t['bg'])+circle(x,92,19,c,'fill-opacity=".16"')+circle(x,92,7,c)
-        b+=txt(x,136,name,t['fg'],14,600,'middle')+txt(x,155,sub,t['muted'],12,400,'middle')
-    b+=rect(28,176,764,32,t['card'],'none',10)
-    b+=txt(410,197,'Validación  ·  Estados  ·  Excepciones  ·  Reintentos' if es else 'Validation  ·  Status  ·  Exceptions  ·  Retries',t['muted'],13,500,'middle',extra='xml:space="preserve"')
+    nodes=[('SQL Server','Procedimientos' if es else 'Procedures','#d9453d','SQL'),('DTO','Mapeo de datos' if es else 'Data mapping','#8b5cf6','{ }'),
+           ('UBL 2.1','XML / JSON','#12a594','</>'),('RabbitMQ','Cola de mensajes' if es else 'Message queue','#ff6600','MQ'),
+           ('.NET Worker','Asíncrono' if es else 'Async','#6a45e0','.NET'),('Estupendo','API REST' if es else 'REST API','#2496ed','API')]
+    carried=['datos','DTO','XML','mensaje','factura'] if es else ['data','DTO','XML','message','invoice']
+    n=len(nodes);w,h,y=110,108,60;xs=[28+i*131 for i in range(n)];cy=y+h/2
+    for i in range(n-1):
+        x1=xs[i]+w;b+=path(f'M{x1} {cy}H{x1+21}',t['line'],2)+path(f'M{x1+8} {cy-4}L{x1+13} {cy}L{x1+8} {cy+4}',t['muted'],1.5)
+    cx3,cx4=xs[3]+w/2,xs[4]+w/2
+    b+=f'<path d="M{cx4} {y+h}C{cx4} {y+h+30} {cx3} {y+h+30} {cx3} {y+h+4}" fill="none" stroke="#ff6600" stroke-width="1.5" stroke-dasharray="4 4" class="dash"/>'
+    b+=path(f'M{cx3-4} {y+h+10}L{cx3} {y+h+4}L{cx3+4} {y+h+10}','#ff6600',1.5)+txt((cx3+cx4)/2,y+h+40,'reintentos' if es else 'retries',t['muted'],11,500,'middle')
+    for i,(x,(name,sub_,c,glyph)) in enumerate(zip(xs,nodes)):
+        b+=rect(x,y,w,h,t['card'],t['line'],14)+rect(x+14,y+14,34,34,c,'none',10,'fill-opacity=".16"')+txt(x+31,y+35,glyph,c,11,700,'middle',True)
+        b+=txt(x+w-14,y+30,f'{i+1:02d}',t['muted'],11,600,'end',True)+txt(x+14,y+74,name,t['fg'],14,700)+txt(x+14,y+92,sub_,t['muted'],11,400)
+        a_,b_=i/n,(i+1)/n;bar=w-28
+        grow=f'<animate attributeName="width" values="0;{bar}" keyTimes="0;1" dur="{STEP*.9:.2f}s" begin="0s" fill="freeze"/>'
+        prog=f'<rect x="{x+14}" y="{y+h-10}" width="{bar}" height="3" rx="1.5" fill="{c}"><animate attributeName="width" values="0;{bar};{bar}" keyTimes="0;.85;1" dur="{STEP}s" repeatCount="indefinite"/></rect>'
+        b+=_on(i,n,rect(x,y,w,h,c,c,14,'fill-opacity=".10" stroke-width="2"')+rect(x+14,y+h-10,bar,3,t['line'],'none',1.5)+prog)
+        if i:
+            px=xs[i-1]+w-10
+            b+=_travel(f'M{px} {cy}H{x+12}',i,n,carried[i-1],c,'#ffffff')
+    chips=[('Validación' if es else 'Validation','#157f3d' if t['bg']=='#ffffff' else '#4ade80'),('Estados' if es else 'Status',t['blue']),('Excepciones' if es else 'Exceptions',t['pink']),('Reintentos' if es else 'Retries',t['orange'])]
+    ws=[text_width(c[0],12)+34 for c in chips];x=410-(sum(ws)+10*3)/2
+    for (lab,c),cw in zip(chips,ws):
+        b+=rect(f'{x:.0f}',232,f'{cw:.0f}',28,t['card'],t['line'],14)+circle(f'{x+15:.0f}',246,4.5,c)+txt(f'{x+25:.0f}',250.5,lab,t['fg'],12,500);x+=cw+10
     return b
 
 # ---------------------------------------------------------------- project cards
@@ -144,69 +158,137 @@ def _window(i,n):
     if i==0: return _anim('opacity','1;0',f'0;{b:.4f}',n*STEP)
     if i==n-1: return _anim('opacity','0;1',f'0;{a:.4f}',n*STEP)
     return _anim('opacity','0;1;0',f'0;{a:.4f};{b:.4f}',n*STEP)
-
-def flow(t,es,nodes,links,steps,zones=()):
-    """Diagram in a 352x226 panel. steps: (path or None, active node, es, en)."""
-    a=t['accent'];n=len(steps);dur=n*STEP;b=''
-    for x,y,w,h,name in zones:
-        b+=rect(x,y,w,h,'none',t['muted'],12,'stroke-dasharray="3 5" stroke-opacity=".45"')+txt(x+10,y+15,name,t['muted'],10,500,mono=True)
-    for d in links: b+=path(d,a,1.5,'stroke-opacity=".38"')
-    for key,(x,y,w,h,title,sub_) in nodes.items():
-        b+=rect(x,y,w,h,t['bg'],t['line'],10)+txt(x+w/2,y+h/2-2,title,t['fg'],12,600,'middle')+txt(x+w/2,y+h/2+13,sub_,t['muted'],10,500,'middle',True)
-    for i,(d,key,cap_es,cap_en) in enumerate(steps):
-        x,y,w,h=nodes[key][:4]
-        b+=f'<g opacity="0">{rect(x,y,w,h,"none",a,10,chr(115)+"troke-width=\'1.8\'")}{_window(i,n)}</g>'
-        if d:
-            t0,t1=i/n,(i+.85)/n
-            kt=f'0;{t0:.4f};{t1:.4f};1' if i else f'0;{t1:.4f};1'
-            kp='0;0;1;1' if i else '0;1;1'
-            b+=f'<g class="motion" opacity="0"><circle r="4.5" fill="{a}"><animateMotion path="{d}" dur="{dur}s" keyPoints="{kp}" keyTimes="{kt}" calcMode="linear" repeatCount="indefinite"/></circle>{_window(i,n)}</g>'
-        cap=txt(14,213,f'{i+1}/{n}',a,11,700,mono=True)+txt(48,213,cap_es if es else cap_en,t['fg'],11,500,mono=True)
-        b+=f'<g opacity="0">{cap}{_window(i,n)}</g>'
-    return b+path('M12 194H340',t['line'])
+def _on(i,n,body): return f'<g opacity="0">{body}{_window(i,n)}</g>'
+def _since(i,n,body):
+    """Visible from step i until the loop restarts."""
+    if i==0: return body
+    return f'<g opacity="0">{body}{_anim("opacity","0;1",f"0;{i/n:.4f}",n*STEP)}</g>'
+def _between(i,j,n,body):
+    """Visible from step i up to (not including) step j."""
+    return f'<g opacity="0">{body}{_anim("opacity","0;1;0",f"0;{i/n:.4f};{j/n:.4f}",n*STEP)}</g>'
+def _pill(lab,c,fg,size=10):
+    w=len(lab)*size*.62+16
+    return rect(f'{-w/2:.1f}',-9,f'{w:.1f}',18,c,'none',9)+txt(0,size*.36,lab,fg,size,700,'middle',True)
+def _travel(d,i,n,lab,c,fg):
+    """A labelled packet that moves along d during step i."""
+    t0,t1=i/n,(i+.75)/n
+    kt=f'0;{t0:.4f};{t1:.4f};1' if i else f'0;{t1:.4f};1'
+    kp='0;0;1;1' if i else '0;1;1'
+    return _on(i,n,f'<g class="motion">{_pill(lab,c,fg)}<animateMotion path="{d}" dur="{n*STEP}s" keyPoints="{kp}" keyTimes="{kt}" calcMode="linear" repeatCount="indefinite"/></g>')
+def _hl(i,n,box,c):
+    x,y,w,h,r=box
+    return _on(i,n,rect(x,y,w,h,c,c,r,'fill-opacity=".12" stroke-width="2"'))
+def _box(x,y,w,h,t,title,sub,c,glyph):
+    b=rect(x,y,w,h,t['bg'],t['line'],10)+rect(x+8,y+(h-24)/2,24,24,c,'none',7,'fill-opacity=".18"')+txt(x+20,y+h/2+3,glyph,c,8.5,700,'middle',True)
+    return b+txt(x+39,y+h/2-1,title,t['fg'],11.5,600)+txt(x+39,y+h/2+12,sub,t['muted'],9.5,500)
+def _cyl(x,y,w,h,t,c):
+    rx=w/2;ry=6
+    b=f'<path d="M{x} {y+ry}V{y+h-ry}A{rx} {ry} 0 0 0 {x+w} {y+h-ry}V{y+ry}" fill="{t["bg"]}" stroke="{c}" stroke-width="1.5"/>'
+    b+=f'<ellipse cx="{x+rx}" cy="{y+ry}" rx="{rx}" ry="{ry}" fill="{c}" fill-opacity=".25" stroke="{c}" stroke-width="1.5"/>'
+    return b+path(f'M{x} {y+h/2}A{rx} {ry} 0 0 0 {x+w} {y+h/2}',c,1,'stroke-opacity=".5"')
+def _browser(x,y,w,h,t,url):
+    b=rect(x,y,w,h,t['bg'],t['line'],10)+path(f'M{x} {y+20}H{x+w}',t['line'])
+    for k,c in enumerate(['pink','orange','green']): b+=circle(x+10+k*8,y+10,2.6,t[c])
+    return b+rect(x+36,y+5,w-44,10,t['card'],'none',5)+txt(x+42,y+12.5,url,t['muted'],7.5,500,mono=True)
+def _cards(t,n,since,x0,y0,cw=48,ch=58,gx=8,gy=10,cols=2,rows=2):
+    """Product cards: grey skeleton first, coloured from step `since`."""
+    sk='';col='';colors=[t['blue'],t['pink'],t['green'],t['orange']]
+    for k in range(cols*rows):
+        x=x0+(k%cols)*(cw+gx);y=y0+(k//cols)*(ch+gy)
+        sk+=rect(x,y,cw,ch,t['card'],'none',6)+rect(x+5,y+5,cw-10,ch-30,t['line'],'none',4)+rect(x+5,y+ch-20,cw-18,4,t['line'],'none',2)+rect(x+5,y+ch-11,cw-26,4,t['line'],'none',2)
+        c=colors[k%4]
+        col+=rect(x,y,cw,ch,t['card'],'none',6)+rect(x+5,y+5,cw-10,ch-30,c,'none',4,'fill-opacity=".75"')+rect(x+5,y+ch-20,cw-18,4,t['fg'],'none',2,'fill-opacity=".7"')+rect(x+5,y+ch-11,cw-26,4,c,'none',2)
+    return sk+_since(since,n,col)
+def _zone(x,y,w,h,t,name):
+    return rect(x,y,w,h,'none',t['muted'],12,'stroke-dasharray="3 5" stroke-opacity=".45"')+txt(x+10,y+14,name,t['muted'],9,600,mono=True)
+def _caption(t,es,caps):
+    n=len(caps);a=t['accent'];b=path('M12 190H340',t['line'])
+    for k in range(n): b+=circle(18+k*11,207,3,t['line'])
+    for i,(ce,cn) in enumerate(caps):
+        b+=_on(i,n,rect(13+i*11,203,10,8,a,'none',4)+txt(20+n*11,211,ce if es else cn,t['fg'],11,500,mono=True))
+    return b
+def _run(t,es,steps,links):
+    """steps: (path or None, packet label, highlight box, caption es, caption en)."""
+    a=t['accent'];n=len(steps);b=''.join(path(d,a,1.5,'stroke-opacity=".4" stroke-dasharray="4 4"') for d in links)
+    for i,(d,lab,box,ce,cn) in enumerate(steps):
+        b+=_hl(i,n,box,a)
+        if d: b+=_travel(d,i,n,lab,a,t['bg'])
+    return b+_caption(t,es,[(s[3],s[4]) for s in steps])
 
 def diagram(key,t,es):
+    a=t['accent'];n=5
     if key=='proj1':
-        nodes=dict(web=(10,62,82,48,'Navegador' if es else 'Browser','HTML'),app=(132,62,92,48,'Flask','app.py'),
-                   db=(262,62,80,48,'SQLite','tienda.db'),view=(132,134,92,44,'Jinja2','templates'))
-        links=['M92 86H132','M224 86H262','M178 110V134']
-        steps=[('M92 86H132','app','GET /productos','GET /productos'),
-               ('M224 86H262','db','ProductoDAO.listar()','ProductoDAO.listar()'),
-               ('M262 86H224','app','filas → ProductoDTO','rows → ProductoDTO'),
-               ('M178 110V134','view','render_template()','render_template()'),
-               ('M132 156C80 156 51 140 51 110','web','respuesta: página HTML','response: HTML page')]
-        links.append('M132 156C80 156 51 140 51 110')
-        return flow(t,es,nodes,links,steps,[(120,30,232,158,'una sola app' if es else 'single app')])
+        b=_browser(10,14,124,168,t,'/productos')+_cards(t,n,4,20,46)
+        b+=_zone(150,14,192,168,t,'Flask · app.py')
+        b+=_box(160,32,118,32,t,'Rutas' if es else 'Routes','app.py',a,'/')
+        b+=_box(160,84,118,32,t,'DAO + DTO','producto_dao',a,'DAO')
+        b+=_box(160,136,118,32,t,'Jinja2','templates',a,'{%}')
+        b+=_cyl(294,86,38,40,t,a)+txt(313,140,'SQLite',t['fg'],10,600,'middle')
+        links=['M134 48H160','M219 64V84','M278 100H294','M313 126V152H278','M160 152H134']
+        steps=[('M134 48H160','GET',(160,32,118,32,10),'GET /productos','GET /productos'),
+               ('M219 64V84','listar',(160,84,118,32,10),'ProductoDAO.listar()','ProductoDAO.listar()'),
+               ('M278 100H294','SQL',(292,84,42,44,8),'SELECT en SQLite','SELECT on SQLite'),
+               ('M313 126V152H278','DTO',(160,136,118,32,10),'Jinja2 arma la vista','Jinja2 builds the view'),
+               ('M160 152H134','HTML',(10,14,124,168,10),'página HTML lista','HTML page ready')]
+        return b+_run(t,es,steps,links)
     if key=='proj2':
-        nodes=dict(ui=(16,84,88,50,'React','axios'),api=(142,84,92,50,'Flask API',':5000'),db=(264,84,74,50,'SQLite','products.db'))
-        up='M60 84C60 46 188 46 188 84';down='M188 134C188 172 60 172 60 134'
-        steps=[(up,'api','GET /products','GET /products'),
-               ('M234 109H264','db','controller → SQLAlchemy','controller → SQLAlchemy'),
-               ('M264 109H234','api','filas → diccionarios','rows → dictionaries'),
-               (down,'ui','respuesta JSON','JSON response'),
-               (None,'ui','React pinta las tarjetas','React renders the cards')]
-        return flow(t,es,nodes,[up,down,'M234 109H264'],steps,[(8,24,104,164,'frontend'),(130,24,214,164,'product-service')])
+        b=_browser(10,14,124,168,t,'tienda-react')+_cards(t,n,4,20,46)
+        b+=_zone(176,14,166,168,t,'product-service')
+        b+=_box(188,34,144,32,t,'Flask API','/products',a,'API')
+        b+=_box(188,86,144,32,t,'Controlador' if es else 'Controller','SQLAlchemy',a,'C')
+        b+=_cyl(240,134,40,36,t,a)+txt(290,156,'SQLite',t['fg'],10,600)
+        links=['M134 46H188','M260 66V86','M260 118V134','M188 108H134']
+        steps=[('M134 46H188','GET',(188,34,144,32,10),'GET /products','GET /products'),
+               ('M260 66V86','query',(188,86,144,32,10),'ProductController','ProductController'),
+               ('M260 118V136','SQL',(238,132,44,40,8),'SQLAlchemy consulta','SQLAlchemy queries'),
+               ('M188 108H134','JSON',(10,14,124,168,10),'la API responde JSON','API responds with JSON'),
+               (None,'',(16,42,112,134,8),'React pinta las tarjetas','React renders the cards')]
+        return b+_run(t,es,steps,links)
     if key=='proj3':
-        nodes=dict(cli=(8,62,76,48,'Cliente' if es else 'Client','HTTP'),app=(126,62,96,48,'Laravel','Apache :8080'),
-                   db=(256,62,86,48,'MySQL 8','mysql_data'),pma=(126,132,96,44,'phpMyAdmin',':8081'))
-        pm='M222 154C270 154 299 140 299 110'
-        steps=[('M84 86H126','app','GET /api/v1/products','GET /api/v1/products'),
-               ('M222 86H256','db','ProductController → Eloquent','ProductController → Eloquent'),
-               ('M256 86H222','app','registros de products','products records'),
-               ('M126 86H84','cli','respuesta JSON','JSON response'),
-               (pm,'db','phpMyAdmin administra la BD','phpMyAdmin manages the DB')]
-        return flow(t,es,nodes,['M84 86H126','M222 86H256',pm],steps,[(108,28,242,160,'docker compose · laravel_net')])
+        b=rect(14,70,58,40,t['bg'],t['line'],5)+rect(20,76,46,28,t['card'],'none',3)+path('M8 116H78L72 110H14Z',t['line'],1.5)
+        b+=txt(43,134,'Cliente' if es else 'Client',t['fg'],10,600,'middle')
+        b+=_zone(96,14,246,168,t,'docker compose')
+        def container(x,y,w,h,title,sub):
+            g=rect(x,y,w,h,t['bg'],t['line'],8)+rect(x,y,w,12,a,'none',8,'fill-opacity=".22"')+rect(x,y+6,w,6,a,'none',0,'fill-opacity=".22"')
+            for k in range(1,int(w/10)): g+=path(f'M{x+k*10} {y+2}V{y+10}',a,1,'stroke-opacity=".45"')
+            return g+pulse(x+w-9,y+6,t['green'],2.5)+txt(x+10,y+30,title,t['fg'],11.5,600)+txt(x+10,y+h-8,sub,t['muted'],9,500,mono=True)
+        b+=container(108,34,104,50,'Laravel','api/v1')+container(230,34,104,50,'MySQL 8','laravel_db')+container(108,120,104,50,'phpMyAdmin','admin BD' if es else 'DB admin')
+        b+=_cyl(262,118,40,34,t,a)+txt(282,166,'mysql_data',t['muted'],9,500,'middle',True)+path('M282 84V118',a,1,'stroke-opacity=".4"')
+        links=['M72 82C90 82 90 56 108 56','M212 56H230','M212 74H230','M108 74C92 74 92 98 72 98','M212 140C232 140 236 100 250 84']
+        steps=[('M72 82C90 82 90 56 108 56','GET',(108,34,104,50,8),'GET /api/v1/products','GET /api/v1/products'),
+               ('M212 56H230','SQL',(230,34,104,50,8),'Eloquent consulta MySQL','Eloquent queries MySQL'),
+               ('M230 74H212','rows',(108,34,104,50,8),'MySQL devuelve registros','MySQL returns records'),
+               ('M108 74C92 74 92 98 72 98','JSON',(10,64,66,56,8),'respuesta JSON','JSON response'),
+               ('M212 140C232 140 236 100 250 84','admin',(230,34,104,50,8),'phpMyAdmin revisa la BD','phpMyAdmin checks the DB')]
+        return b+_run(t,es,steps,links)
     if key=='proj4':
-        nodes=dict(user=(14,34,92,48,'Datos' if es else 'Details','verificar' if es else 'verify'),gen=(130,34,92,48,'Token','10 chars'),
-                   check=(246,34,92,48,'Validar' if es else 'Validate','correo+token' if es else 'email+token'),
-                   store=(118,128,116,48,'localStorage','navegador' if es else 'browser'),pw=(246,128,92,48,'Nueva clave' if es else 'New password','reset'))
-        links=['M106 58H130','M222 58H246','M176 82V128','M292 82V128','M246 152H234']
-        steps=[(None,'user','correo, nombre y dirección','email, name and address'),
-               ('M106 58H130','gen','genera el token','generates the token'),
-               ('M176 82V128','store','lo guarda en el navegador','stores it in the browser'),
-               ('M222 58H246','check','compara correo y token','checks email and token'),
-               ('M292 82V128','pw','cambia la clave y lo borra','resets and deletes token')]
-        return flow(t,es,nodes,links,steps)
+        x0,y0=12,12
+        b=rect(x0,y0,168,172,t['bg'],t['line'],14)+txt(x0+14,y0+22,'Recuperar contraseña' if es else 'Password recovery',t['fg'],11,700)
+        def field(y,lab,val,c=None):
+            return txt(x0+14,y,lab,t['muted'],8.5,500)+rect(x0+14,y+4,140,20,t['card'],c or t['line'],6)+txt(x0+22,y+17.5,val,t['fg'],9.5,500,mono=True)
+        def button(y,lab):
+            return rect(x0+14,y,140,22,a,'none',7)+txt(x0+84,y+15,lab,t['bg'],10,700,'middle')
+        tok='K7Q2M9XA1F'
+        screens=[field(48,'Correo' if es else 'Email','andres@mail.com')+field(84,'Nombre' if es else 'Name','Andrés')+field(120,'Dirección' if es else 'Address','Cra 7 # 12')+button(150,'Generar token' if es else 'Generate token'),
+                 txt(x0+84,66,'Tu token' if es else 'Your token',t['muted'],10,500,'middle')+rect(x0+14,76,140,40,a,a,10,'fill-opacity=".12"')+txt(x0+84,102,tok,a,15,700,'middle',True,'letter-spacing="1"')+txt(x0+84,138,'un solo uso' if es else 'single use',t['muted'],9.5,500,'middle'),
+                 txt(x0+84,66,'Tu token' if es else 'Your token',t['muted'],10,500,'middle')+rect(x0+14,76,140,40,a,a,10,'fill-opacity=".12"')+txt(x0+84,102,tok,a,15,700,'middle',True,'letter-spacing="1"')+txt(x0+84,138,'guardado ✓' if es else 'saved ✓',t['green'],10,600,'middle'),
+                 field(48,'Correo' if es else 'Email','andres@mail.com')+field(84,'Token',tok,a)+circle(x0+84,142,13,t['green'],'fill-opacity=".18"')+path(f'M{x0+78} 142L{x0+82} 146L{x0+90} 138',t['green'],2),
+                 field(48,'Nueva clave' if es else 'New password','••••••••')+field(84,'Confirmar' if es else 'Confirm','••••••••')+button(124,'Clave actualizada' if es else 'Password updated')]
+        for i,s in enumerate(screens): b+=_on(i,n,s)
+        sx=198
+        b+=rect(sx,30,144,140,t['bg'],t['line'],12)+rect(sx+10,40,22,22,a,'none',6,'fill-opacity=".18"')+txt(sx+21,54,'LS',a,8.5,700,'middle',True)+txt(sx+38,55,'localStorage',t['fg'],11,600)
+        row=lambda y,k,v,c: rect(sx+10,y,124,28,t['card'],c,6)+txt(sx+18,y+12,k,t['fg'],9,600,mono=True)+txt(sx+18,y+23,v,t['muted'],8,500,mono=True)
+        b+=row(74,'usuarios','[ {correo, …} ]',t['line'])
+        b+=_between(2,4,n,row(110,'andres_token',tok,a))
+        b+=_on(4,n,rect(sx+10,110,124,28,'none',t['pink'],6,'stroke-dasharray="3 3"')+txt(sx+72,128,'token eliminado' if es else 'token deleted',t['pink'],9,600,'middle'))
+        links=['M180 98H198']
+        steps=[(None,'',(x0,y0,168,172,14),'verifica correo, nombre y dirección' if es else '','checks email, name and address'),
+               (None,'',(x0,y0,168,172,14),'genera un token aleatorio','generates a random token'),
+               ('M180 98H198','token',(sx,30,144,140,12),'lo guarda en localStorage','stores it in localStorage'),
+               ('M198 98H180','check',(x0,y0,168,172,14),'valida correo y token','validates email and token'),
+               (None,'',(sx,30,144,140,12),'nueva clave, token borrado','new password, token removed')]
+        steps[0]=(None,'',(x0,y0,168,172,14),'verifica sus datos','checks the user details')
+        return b+_run(t,es,steps,links)
     return tiles(t,es)
 
 def tiles(t,es):
@@ -279,8 +361,8 @@ def generate():
       es=lang=='es'
       for theme,t in THEMES.items():
         save('header',theme,lang,260,'Andrés Bohórquez — Backend Developer',header(t,es))
-        save('stack',theme,lang,276,'Technologies grouped by specialty',stack(t,es))
-        save('pipeline',theme,lang,228,'Conceptual electronic invoicing flow',pipeline(t,es))
+        save('stack',theme,lang,252,'Technologies grouped by specialty',stack(t,es))
+        save('pipeline',theme,lang,282,'Conceptual electronic invoicing flow',pipeline(t,es))
         for p in PROJECTS:
             save(p['key'],theme,lang,CARD_H,p['title'][0 if es else 1],project_card(p,t,es))
         save('footer',theme,lang,106,'Profile footer',footer(t,es))

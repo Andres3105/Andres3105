@@ -41,12 +41,12 @@ Tecnólogo en Análisis y Desarrollo de Software e Ingeniero de Sistemas en form
 <summary>Ver el detalle</summary>
 
 - **Lenguajes:** C#, Java, JavaScript, HTML, CSS.
-- **Frameworks:** .NET, Angular.
+- **Frameworks:** .NET.
 - **Bases de datos:** SQL Server, MySQL.
-- **Integración:** APIs REST, RabbitMQ, PowerShell.
+- **Integración:** APIs REST, RabbitMQ.
 - **Testing y automatización:** Selenium WebDriver, Azure DevOps, n8n.
 - **Herramientas:** Git, GitHub, Visual Studio, Excel.
-- **Proyectos personales:** Python (Flask), PHP (Laravel), React, Docker.
+- **Proyectos personales:** Python (Flask), Laravel, React, Docker.
 - **Metodologías:** Scrum, casos de prueba, trazabilidad.
 
 </details>
@@ -136,7 +136,7 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 <details>
 <summary>¿Cómo funciona?</summary>
 
-1. React (axios) llama a la API Flask en el puerto 5000.
+1. React (axios) llama a la API Flask.
 2. Las rutas delegan en el controlador, que usa el modelo SQLAlchemy.
 3. La API responde en JSON.
 4. React dibuja las tarjetas de producto.
@@ -155,9 +155,9 @@ El mismo CRUD de productos construido dos veces: primero como app Flask con sus 
 <summary>¿Cómo funciona?</summary>
 
 1. Docker Compose levanta tres servicios: app, MySQL y phpMyAdmin.
-2. La app Laravel (Apache) expone `/api/v1/products` en el puerto 8080.
+2. La app Laravel (Apache) expone `/api/v1/products`.
 3. `ProductController` usa Eloquent contra MySQL y responde en JSON.
-4. phpMyAdmin (puerto 8081) permite revisar la base de datos.
+4. phpMyAdmin permite revisar la base de datos.
 
 </details>
 
